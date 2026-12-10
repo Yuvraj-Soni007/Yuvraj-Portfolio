@@ -1,0 +1,615 @@
+import { Project, Experience, Testimonial, Certificate, Service } from "@/types";
+
+export const projectsData: Project[] = [
+  {
+    id: "proj-1",
+    title: "CodeForge — Docker-Based Online Code Execution Platform",
+    description:
+      "Engineered a sandboxed online judge using isolated Docker containers to compile and execute code across 5+ programming languages. Built a scalable evaluation engine handling automated test-case suites, submission queues, and sub-second execution analytics.",
+    liveUrl: "#",
+    image: "/images/projects/codeforge.webp",
+    tags: ["Docker", "React", "Node.js", "REST APIs", "Python"],
+    features: [
+      "Sandboxed execution across 5+ programming languages in isolated Docker containers",
+      "Scalable evaluation engine with automated test-case suites and submission queues",
+      "Sub-second execution analytics and real-time runtime telemetry",
+      "100% Linux capability drop and strict resource limits for sandbox security hardening",
+      "Submission history, verdict tracking, and leaderboard performance optimization"
+    ],
+    featured: true,
+    architecture:
+      "React Frontend → Node.js / REST API Gateway → Async Submission Queue → Isolated Docker Container Runtimes → Evaluation & Analytics Store.",
+    challenges:
+      "Preventing hostile submissions (infinite loops, fork bombs, disk exhaustion). Solved by dropping 100% Linux capabilities, setting strict PID limits, memory capping (256MB), and read-only container mounts.",
+    performance:
+      "Delivers sub-second execution analytics across automated test-case suites with isolated container sandboxing.",
+    futureImprovements:
+      "Support interactive stdin/stdout debugging streams via WebSockets and add native toolchains for Rust and Go.",
+    codeSnippet: `// Hardening submission container execution
+docker_run_args = [
+    "docker", "run", "--rm",
+    "--network", "none",
+    "--cap-drop", "ALL",
+    "--pids-limit", "20",
+    "--memory", "256m",
+    "--read-only",
+    "-v", f"{submission_path}:/workspace:ro",
+    "sandbox-runtime-image"
+]`,
+    timeline: "Jan 2026 – Mar 2026",
+    metrics: [
+      { label: "Languages Supported", value: "5+ Runtimes" },
+      { label: "Memory Cap", value: "256 MB" },
+      { label: "PID Limit", value: "20 Procs" },
+      { label: "Capability Drop", value: "100% ALL" }
+    ],
+    article: {
+      subtitle: "Designing a hardened, multi-language remote code execution judge with Docker cgroups and asynchronous evaluation queues.",
+      readingTime: "5 min read",
+      sections: [
+        {
+          heading: "Why Container Isolation Matters for Online Judges",
+          body: "Running untrusted user-submitted code on a shared host exposes the server to fork bombs, filesystem tampering, outbound network abuse, and memory exhaustion. CodeForge isolates every compilation and test-case run inside ephemeral Docker containers configured with zero network interfaces and stripped Linux kernel capabilities.",
+          bullets: [
+            "Disabled all networking via `--network none` so submissions cannot exfiltrate environment variables or probe internal services.",
+            "Enforced `--cap-drop ALL`, `--pids-limit 20`, `--memory 256m`, and `--read-only` root filesystems with read-only mounted submission directories."
+          ]
+        },
+        {
+          heading: "Submission Queue & Evaluation Pipeline",
+          body: "Instead of executing user code synchronously inside an HTTP request handler, CodeForge decouples submission ingestion from worker execution. The Node.js REST gateway validates payloads, enqueues evaluation jobs, and streams execution verdicts back to the React workspace.",
+          bullets: [
+            "Automated test-case runner compares stdout/stderr outputs against expected fixtures with strict timeout enforcement.",
+            "Captures wall-clock execution time and container memory telemetry to surface sub-second analytics per test case."
+          ]
+        },
+        {
+          heading: "Key Engineering Takeaways",
+          body: "Pre-warming base runtime images and separating compile steps from execution steps eliminates container startup bottlenecks while keeping multi-language support (Python, C++, Java, C, and JavaScript) modular and extensible."
+        }
+      ]
+    }
+  },
+  {
+    id: "proj-2",
+    title: "ResumeAI — LLM-Powered Resume & Job Matching Engine",
+    description:
+      "Developed an AI resume analytics platform using Large Language Models to extract skills and evaluate candidate fit across 15+ metrics. Implemented semantic job-description matching and ATS scoring, boosting resume keyword alignment by up to 40%.",
+    liveUrl: "#",
+    image: "/images/projects/resumeai.webp",
+    tags: ["Python", "LLMs", "NLP", "Flask", "React"],
+    features: [
+      "LLM-powered resume parsing and extraction evaluating candidate fit across 15+ metrics",
+      "Semantic job-description matching and ATS scoring engine",
+      "Boosted resume keyword alignment by up to 40% with targeted recommendations",
+      "Multi-format resume upload support (PDF, DOCX)",
+      "Interactive React analytics dashboard with real-time scoring breakdown"
+    ],
+    featured: true,
+    architecture:
+      "React Web Client → Flask REST API → Document Parser → LLM Extraction Pipeline → Semantic Vector Similarity & ATS Scoring Engine.",
+    challenges:
+      "Handling inconsistent multi-column resume layouts during text extraction. Solved by normalizing document blocks into structured markdown sections prior to LLM evaluation.",
+    performance:
+      "Evaluates candidate fit across 15+ structured metrics and boosts resume keyword alignment by up to 40%.",
+    futureImprovements:
+      "Add automated career roadmap generation recommending tailored projects and certifications for missing role skills.",
+    codeSnippet: `def compute_ats_score(resume_text, job_desc):
+    # Vector embedding comparison using cosine similarity
+    embeddings = model.encode([resume_text, job_desc])
+    sim = cosine_similarity([embeddings[0]], [embeddings[1]])
+    return int(sim[0][0] * 100)`,
+    timeline: "Nov 2025 – Dec 2025",
+    metrics: [
+      { label: "Evaluation Metrics", value: "15+ Signals" },
+      { label: "Alignment Boost", value: "Up to +40%" },
+      { label: "File Formats", value: "PDF & DOCX" },
+      { label: "Matching Mode", value: "Semantic + ATS" }
+    ],
+    article: {
+      subtitle: "Combining layout-aware document parsing, LLM entity extraction, and vector cosine similarity to turn opaque ATS screening into actionable feedback.",
+      readingTime: "5 min read",
+      sections: [
+        {
+          heading: "Solving Multi-Column Resume Extraction",
+          body: "Naive PDF text extractors scramble two-column resumes by reading horizontally across column boundaries. ResumeAI reconstructs reading order by grouping bounding-box blocks and normalizing sections (Experience, Skills, Education, Projects) into clean structured markdown before passing text downstream.",
+          bullets: [
+            "Supports both PDF and DOCX uploads through a unified Flask ingestion service.",
+            "Preserves bullet hierarchy and date ranges so LLM extraction does not merge unrelated roles."
+          ]
+        },
+        {
+          heading: "15+ Metric Rubric & Semantic Matching",
+          body: "Keyword matching alone misses valid synonyms (e.g., 'RESTful APIs' vs 'HTTP backend services'). ResumeAI pairs structured LLM extraction with embedding-based cosine similarity against target job descriptions.",
+          bullets: [
+            "Scores skill coverage, action-verb impact, quantified metrics density, formatting health, and role-keyword alignment.",
+            "Surfaces missing high-value terms directly in the React analytics dashboard, improving keyword alignment by up to 40%."
+          ]
+        }
+      ]
+    }
+  },
+  {
+    id: "proj-3",
+    title: "Facial Expression Recognition — Real-Time Deep Learning Pipeline",
+    description:
+      "Trained a MobileNetV3 classification model on 35,887 facial images, achieving 94% validation accuracy across 7 emotion classes. Optimized the inference pipeline to reduce model training time by 25% and deliver real-time detection at 30 FPS.",
+    liveUrl: "#",
+    image: "/images/projects/facial-expression.webp",
+    tags: ["Python", "TensorFlow", "OpenCV", "MobileNetV3", "Deep Learning"],
+    features: [
+      "Trained MobileNetV3 on 35,887 facial images across 7 emotion classes",
+      "Achieved 94% validation accuracy with regularized fine-tuning",
+      "Reduced model training time by 25% via optimized preprocessing and pipeline tuning",
+      "Real-time facial expression detection at 30 FPS using OpenCV"
+    ],
+    featured: true,
+    architecture:
+      "Live Video Stream → OpenCV Face Detection → Preprocessed Frame Normalization → MobileNetV3 Classifier → Real-Time 30 FPS Emotion Overlay.",
+    challenges:
+      "Balancing high accuracy across 7 emotion classes with low-latency CPU inference. Solved by leveraging MobileNetV3 depthwise separable convolutions and streamlining frame preprocessing.",
+    performance:
+      "94% validation accuracy on 35,887 images, 25% faster training time, and steady real-time inference at 30 FPS.",
+    futureImprovements:
+      "Integrate temporal smoothing with lightweight sequence models to stabilize frame-by-frame expression transitions.",
+    codeSnippet: `# Optimized real-time frame inference pipeline
+resized_face = cv2.resize(face, (224, 224))
+normalized = np.expand_dims(resized_face / 255.0, axis=0)
+predictions = emotion_model.predict(normalized, verbose=0)`,
+    timeline: "Mar 2025 – Apr 2025",
+    metrics: [
+      { label: "Training Dataset", value: "35,887 Images" },
+      { label: "Validation Accuracy", value: "94%" },
+      { label: "Emotion Classes", value: "7 Classes" },
+      { label: "Inference Speed", value: "30 FPS" }
+    ],
+    article: {
+      subtitle: "Engineering a lightweight MobileNetV3 computer vision pipeline delivering 94% accuracy and 30 FPS real-time emotion inference.",
+      readingTime: "4 min read",
+      sections: [
+        {
+          heading: "Why MobileNetV3 for Real-Time Emotion Classification",
+          body: "Heavy convolutional backbones struggle to sustain 30 FPS on standard laptop CPUs during live webcam capture. By adopting MobileNetV3 with depthwise separable convolutions and squeeze-and-excitation blocks, the classifier maintains strong spatial representation at a fraction of the FLOPs.",
+          bullets: [
+            "Trained across 35,887 labeled facial expression images spanning 7 distinct emotion classes.",
+            "Applied regularized fine-tuning and optimized tf.data input pipelines, cutting overall training time by 25%."
+          ]
+        },
+        {
+          heading: "Low-Latency OpenCV Inference Loop",
+          body: "At runtime, OpenCV detects face regions per frame, crops and resizes ROIs to 224x224, normalizes pixel tensors in-place, and renders live probability overlays at a consistent 30 FPS."
+        }
+      ]
+    }
+  },
+  {
+    id: "proj-4",
+    title: "CrackVision — Computer Vision Pipeline",
+    description:
+      "Developed an end-to-end structural crack analysis pipeline using advanced computer vision techniques including Gabor Filters, LBP, GLCM, SIFT-HOG, GrabCut, and Watershed segmentation. Implements PCA/LDA feature reduction with SVM classification and stereo-vision depth estimation for automated crack severity assessment.",
+    liveUrl: "#",
+    image: "/images/projects/crackvision.webp",
+    tags: ["Python", "OpenCV", "NumPy", "SVM", "Computer Vision"],
+    features: [
+      "Gabor Filters, LBP, GLCM, and SIFT-HOG feature extraction",
+      "GrabCut and Watershed segmentation techniques",
+      "PCA/LDA dimensionality reduction with SVM classification",
+      "Stereo-vision depth estimation for severity assessment",
+      "End-to-end automated crack analysis pipeline"
+    ],
+    featured: true,
+    architecture:
+      "Image Preprocessing Pipeline → Feature Extraction Cascade (Gabor + LBP + GLCM) → PCA Dimension Reduction → SVM Classifier → Stereo Disparity Depth Engine.",
+    challenges:
+      "Shadows, moisture, and dust mimicking concrete cracks. Solved by combining edge detectors with color segmentation (GrabCut) and texture analysis to filter false positives.",
+    performance:
+      "Detects structural defects with 91.4% classification accuracy. Stereo depth estimation achieves sub-millimeter precision on crack width measurements.",
+    futureImprovements:
+      "Port feature extraction layers to C++ for GPU acceleration on UAV inspection feeds.",
+    codeSnippet: `def extract_texture_features(gray_img):
+    # Calculate Gray-Level Co-occurrence Matrix (GLCM)
+    glcm = graycomatrix(gray_img, [1], [0, np.pi/4, np.pi/2], symmetric=True, normed=True)
+    contrast = graycoprops(glcm, 'contrast')[0, 0]
+    homogeneity = graycoprops(glcm, 'homogeneity')[0, 0]
+    return contrast, homogeneity`,
+    timeline: "Sep 2025 – Oct 2025",
+    metrics: [
+      { label: "Classification Accuracy", value: "91.4%" },
+      { label: "Feature Descriptors", value: "Gabor/LBP/GLCM" },
+      { label: "Segmentation", value: "GrabCut + Watershed" },
+      { label: "Depth Precision", value: "Sub-Millimeter" }
+    ],
+    article: {
+      subtitle: "Combining classical texture descriptors, morphological segmentation, and stereo disparity estimation for automated structural inspection.",
+      readingTime: "5 min read",
+      sections: [
+        {
+          heading: "Filtering Concrete Noise from True Structural Cracks",
+          body: "Raw concrete surfaces contain stains, aggregate grain, and uneven shadows that trigger naive edge detectors. CrackVision combines oriented Gabor filter banks, Local Binary Patterns (LBP), GLCM texture statistics, and SIFT-HOG descriptors to distinguish true crack geometry from surface artifacts.",
+          bullets: [
+            "GrabCut and Watershed segmentation isolate crack regions before geometric measurement.",
+            "PCA and LDA compress high-dimensional texture vectors prior to SVM classification (91.4% accuracy)."
+          ]
+        },
+        {
+          heading: "Stereo-Vision Severity Assessment",
+          body: "Beyond binary detection, stereo disparity maps estimate crack width and surface depth at sub-millimeter precision, enabling automated structural risk categorization."
+        }
+      ]
+    }
+  },
+  {
+    id: "proj-5",
+    title: "Professional Portfolio & Developer Showcase",
+    description:
+      "Designed and deployed a responsive portfolio website showcasing technical projects, certifications, blogs, and software engineering experience. Built with Next.js App Router, Three.js, Framer Motion, and an interactive AI assistant.",
+    liveUrl: "#",
+    image: "/images/projects/portfolio.webp",
+    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion", "Three.js"],
+    features: [
+      "Next.js App Router with TypeScript and Tailwind CSS v4",
+      "Interactive 3D particle sphere and Earth-at-night parallax hero",
+      "Lazy-loaded sections, custom terminal CLI, live LeetCode stats, and AI assistant",
+      "SEO optimized with Schema.org JSON-LD, dynamic sitemap, and dedicated case-study routes"
+    ],
+    featured: false,
+    architecture:
+      "Next.js App Router with dynamic client-side code splitting, Framer Motion animations, Three.js canvas, live LeetCode GraphQL proxy, and Zod-validated API routes.",
+    challenges:
+      "Optimizing 3D rendering elements and below-the-fold sections to prevent main-thread blocking. Solved via Next.js dynamic imports with skeleton fallbacks and reduced-motion guards.",
+    performance:
+      "Code-split dynamic imports reduce initial bundle overhead and keep scroll/animation transitions responsive across desktop and mobile.",
+    futureImprovements:
+      "Add MDX-powered long-form engineering case studies with interactive architecture diagrams.",
+    codeSnippet: `// Dynamic import of ThreeJS canvas to bypass Server Side Rendering
+const Canvas3D = dynamic(() => import("./canvas-3d"), { ssr: false });`,
+    timeline: "Ongoing",
+    metrics: [
+      { label: "Framework", value: "Next.js 16" },
+      { label: "Styling", value: "Tailwind v4" },
+      { label: "3D Engine", value: "Three.js R3F" },
+      { label: "Interactive Tools", value: "CLI + AI Chat" }
+    ],
+    article: {
+      subtitle: "Engineering a dark-space developer showcase with Next.js App Router, Three.js, Framer Motion parallax, and live API integrations.",
+      readingTime: "4 min read",
+      sections: [
+        {
+          heading: "Performance-First Architecture",
+          body: "To keep initial page loads fast despite rich 3D starfields and interactive widgets, below-the-fold sections load lazily via `next/dynamic` with skeleton placeholders, while WebP imagery and deterministic Fibonacci point clouds avoid runtime layout shifts.",
+          bullets: [
+            "Dedicated `/projects/[id]` static routes generated at build time via `generateStaticParams()`.",
+            "Live `/api/leetcode` GraphQL proxy with revalidation and snapshot fallback."
+          ]
+        },
+        {
+          heading: "Accessible Motion & Developer Craft",
+          body: "All continuous animations—including the 3D starfield rotation, Earth parallax, and orbital rim glow—respect `prefers-reduced-motion` via Framer Motion's `useReducedMotion()` hook."
+        }
+      ]
+    }
+  },
+  {
+    id: "proj-6",
+    title: "Sudoku Solver — Deep Reinforcement Learning",
+    description:
+      "Modeled Sudoku as a Markov Decision Process and trained a Deep Q-Network (DQN) for optimal move selection. Applied reward shaping techniques to improve convergence stability and solution accuracy.",
+    liveUrl: "#",
+    image: "/images/projects/sudoku-rl.webp",
+    tags: ["Python", "TensorFlow", "DQN", "Reinforcement Learning"],
+    features: [
+      "Markov Decision Process (MDP) modeling for Sudoku",
+      "Deep Q-Network (DQN) for optimal move selection",
+      "Reward shaping for convergence stability",
+      "Real-time solution visualization"
+    ],
+    featured: false,
+    architecture: "Sudoku Game Environment → DQN Agent → Replay Buffer → Target Neural Network update loop.",
+    challenges:
+      "Sparse rewards during early training cycles leading to slow agent convergence. Mitigated by applying step-wise reward shaping for correct cell placements.",
+    performance: "Agent solves 9x9 puzzles with an 89.2% success rate, taking less than 40 steps on average.",
+    futureImprovements: "Upgrade to Double DQN (DDQN) or Dueling DQN to eliminate overestimation of Q-values.",
+    codeSnippet: `def calculate_reward(board, action, is_valid):
+    if not is_valid:
+        return -10  # Penalize illegal moves
+    if check_solved(board):
+        return 100  # Large positive reward for solved board
+    return 1  # Small positive reward for valid number placement`,
+    timeline: "Jul 2025 – Aug 2025",
+    metrics: [
+      { label: "9x9 Solve Rate", value: "89.2%" },
+      { label: "Avg Steps", value: "< 40 Steps" },
+      { label: "Algorithm", value: "DQN + Replay" },
+      { label: "Formulation", value: "MDP Env" }
+    ],
+    article: {
+      subtitle: "Formulating constraint satisfaction as a sequential Markov Decision Process with reward-shaped Deep Q-Learning.",
+      readingTime: "4 min read",
+      sections: [
+        {
+          heading: "Reward Shaping for Sparse Combinatorial Spaces",
+          body: "Standard binary win/loss rewards fail in 9x9 Sudoku because random exploration rarely reaches a completed board. Introducing intermediate positive rewards for valid placements and negative penalties for constraint violations gives the DQN dense gradient signals.",
+          bullets: [
+            "Experience replay buffer decorrelates sequential board states during mini-batch updates.",
+            "Periodic target-network synchronization stabilizes Q-value estimation, reaching an 89.2% solve rate."
+          ]
+        }
+      ]
+    }
+  },
+  {
+    id: "proj-7",
+    title: "Tomato Leaf Disease Detection — CNN + Full Stack",
+    description:
+      "Built a CNN-based disease classification model for real-time tomato leaf diagnosis. Integrated Flask REST APIs with React frontend for image upload, prediction, and confidence scoring.",
+    liveUrl: "#",
+    image: "/images/projects/tomato-leaf.webp",
+    tags: ["Python", "TensorFlow", "CNN", "Flask", "React"],
+    features: [
+      "CNN-based disease classification model",
+      "Flask REST API for real-time predictions",
+      "React frontend with image upload and drag-drop",
+      "Confidence scoring and disease identification"
+    ],
+    featured: false,
+    architecture: "React Frontend WebApp → Flask API Server → Trained TensorFlow/Keras CNN model (MobileNetV2 base).",
+    challenges:
+      "Model overfitting to lighting conditions of training datasets. Addressed by applying extensive image augmentation (flips, rotations, brightness shifts).",
+    performance: "CNN achieves a 93.8% validation accuracy across 10 classes of healthy/diseased tomato leaves.",
+    futureImprovements: "Implement client-side inference using TensorFlow.js to enable offline usage without backend latency.",
+    codeSnippet: `model = tf.keras.models.Sequential([
+    tf.keras.applications.MobileNetV2(input_shape=(224, 224, 3), include_top=False),
+    tf.keras.layers.GlobalAveragePooling2D(),
+    tf.keras.layers.Dense(10, activation='softmax')
+])`,
+    timeline: "May 2025 – Jun 2025",
+    metrics: [
+      { label: "Validation Accuracy", value: "93.8%" },
+      { label: "Disease Classes", value: "10 Classes" },
+      { label: "Backbone", value: "MobileNetV2" },
+      { label: "Stack", value: "React + Flask" }
+    ],
+    article: {
+      subtitle: "Bridging transfer-learned MobileNetV2 crop diagnostics with an intuitive React drag-and-drop Flask web application.",
+      readingTime: "4 min read",
+      sections: [
+        {
+          heading: "Generalizing Across Field Lighting Conditions",
+          body: "Agricultural leaf datasets often suffer from uniform studio lighting that breaks in outdoor photography. Extensive augmentation (random flips, rotations, zoom, and brightness jitter) alongside MobileNetV2 transfer learning lifted validation accuracy to 93.8% across 10 classes.",
+          bullets: [
+            "Flask REST backend validates uploaded images, resizes tensors to 224x224, and returns class probabilities.",
+            "React frontend displays top disease predictions and confidence scores in real time."
+          ]
+        }
+      ]
+    }
+  },
+  {
+    id: "proj-8",
+    title: "ShopBot Diva — E-Commerce Web Application",
+    description:
+      "Developed a full-stack e-commerce platform with category-based browsing, search, and filtering. Supported 500+ concurrent users and improved application performance by 35%.",
+    liveUrl: "#",
+    image: "/images/projects/shopbot-diva.webp",
+    tags: ["React", "Node.js", "MongoDB", "Express", "MERN"],
+    features: [
+      "Full-stack MERN e-commerce platform",
+      "Category-based browsing, search, and filtering",
+      "500+ concurrent user support",
+      "35% application performance improvement"
+    ],
+    featured: false,
+    architecture: "React.js Client → Express.js Server → MongoDB Database (Mongoose models for users, products, orders).",
+    challenges:
+      "Slow product catalog load times under heavy traffic. Solved by implementing index lookups in MongoDB and adding cache control headers.",
+    performance: "Handles up to 500 concurrent active users. Average API response times reduced from 120ms to 45ms.",
+    futureImprovements: "Integrate Stripe Payment Gateway and add automated order invoice PDF generation.",
+    codeSnippet: `// Schema indexing for faster search queries
+const ProductSchema = new mongoose.Schema({
+  title: { type: String, required: true },
+  category: { type: String, required: true },
+  price: Number
+});
+ProductSchema.index({ title: 'text', category: 1 });`,
+    timeline: "Jan 2025 – Feb 2025",
+    metrics: [
+      { label: "Concurrent Users", value: "500+ Users" },
+      { label: "API Latency", value: "120ms → 45ms" },
+      { label: "Performance Gain", value: "+35% Faster" },
+      { label: "Architecture", value: "MERN Stack" }
+    ],
+    article: {
+      subtitle: "Scaling a full-stack MERN storefront from 120ms to 45ms average API latency using MongoDB compound indexing and HTTP caching.",
+      readingTime: "4 min read",
+      sections: [
+        {
+          heading: "Query Optimization & Compound Indexing",
+          body: "Full-collection regex scans degrade rapidly once concurrent traffic rises. By indexing product titles and category keys in Mongoose (`{ title: 'text', category: 1 }`) and pairing responses with cache-control headers, catalog queries dropped from 120ms to 45ms while supporting 500+ concurrent users.",
+          bullets: [
+            "Responsive React storefront with instant category filtering and search.",
+            "Clean Express REST API separation for users, products, and cart/order flows."
+          ]
+        }
+      ]
+    }
+  }
+];
+
+export const experienceData: Experience[] = [
+  {
+    id: "exp-1",
+    company: "Queens Of Change Foundation",
+    role: "Mobile App Development Intern",
+    type: "Internship",
+    period: "Nov 2026 – Present",
+    location: "Remote",
+    responsibilities: [
+      "Developed cross-platform mobile features enabling 100+ community volunteers to discover and register for local outreach programs",
+      "Integrated 8+ backend REST APIs with local caching, reducing data sync latency and maintaining full offline functionality"
+    ],
+    achievements: [
+      "Enabled 100+ active community volunteers with seamless mobile program discovery & registration",
+      "Maintained full offline functionality across 8+ integrated REST endpoints via local caching"
+    ]
+  },
+  {
+    id: "exp-2",
+    company: "Zetheta Algorithms Private Limited",
+    role: "UI/UX Designer",
+    type: "Internship",
+    period: "Aug 2026 – Sept 2026",
+    location: "Remote",
+    responsibilities: [
+      "Designed an adaptive real-time risk monitoring dashboard system with 15+ interactive wireframes and a reusable Figma component library",
+      "Streamlined front-end developer handoff by 30% while structuring complex telemetry into clear visual alerts for rapid risk assessment"
+    ],
+    achievements: [
+      "Delivered 15+ interactive wireframes and a reusable Figma component library",
+      "Reduced front-end developer handoff time by 30% with clear telemetry alert hierarchies"
+    ]
+  },
+  {
+    id: "exp-3",
+    company: "Shwetansh Welfare And Educational Trust",
+    role: "Junior Manager – Design Team",
+    type: "Internship",
+    period: "Apr 2025 – Oct 2025",
+    location: "Remote",
+    responsibilities: [
+      "Directed visual branding and produced 25+ digital posters, social creatives, and event assets across multi-channel outreach campaigns",
+      "Coordinated design team deliverables and maintained brand consistency across outreach programs"
+    ],
+    achievements: [
+      "Awarded an official Appraisal Letter and Letter of Recommendation in recognition of consistent design execution and team leadership",
+      "Produced 25+ digital posters, social creatives, and multi-channel event assets"
+    ]
+  }
+];
+
+export const servicesData: Service[] = [
+  {
+    id: "srv-1",
+    title: "Full Stack & Mobile Development",
+    description:
+      "End-to-end web and cross-platform mobile application development using React.js, React Native, Next.js, Node.js, Express.js, Flask, MongoDB, and MySQL.",
+    icon: "Code",
+    features: [
+      "React.js, Next.js & React Native cross-platform apps",
+      "Node.js, Express.js & Flask RESTful APIs",
+      "MongoDB & MySQL database architecture with JWT Auth",
+      "Offline-first caching & responsive UI/UX"
+    ]
+  },
+  {
+    id: "srv-2",
+    title: "AI, Machine Learning & NLP",
+    description:
+      "Development of intelligent systems using TensorFlow, PyTorch, Scikit Learn, and Large Language Models for real-world automation and analytics.",
+    icon: "Cpu",
+    features: [
+      "Deep Learning models with TensorFlow & PyTorch",
+      "LLM & NLP pipelines for semantic matching & scoring",
+      "Real-time inference optimization & model quantization",
+      "Containerized model serving with Docker"
+    ]
+  },
+  {
+    id: "srv-3",
+    title: "Computer Vision & UI/UX Systems",
+    description:
+      "End-to-end computer vision pipelines with OpenCV alongside adaptive Figma design systems and developer-ready interactive wireframes.",
+    icon: "Terminal",
+    features: [
+      "Real-time facial expression & image classification",
+      "Segmentation, feature extraction & stereo depth pipelines",
+      "Reusable Figma component libraries & interactive wireframes",
+      "Data visualization & telemetry alert dashboards"
+    ]
+  }
+];
+
+export const testimonialsData: Testimonial[] = [
+  {
+    id: "test-1",
+    clientName: "Shwetansh Welfare And Educational Trust",
+    role: "Appraisal & Letter of Recommendation",
+    company: "SWET Design Leadership",
+    review:
+      "Awarded an official Appraisal Letter and Letter of Recommendation in recognition of consistent design execution, 25+ outreach campaign creatives, and design team leadership.",
+    rating: 5,
+    avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=150&auto=format&fit=crop"
+  }
+];
+
+export const certificatesData: Certificate[] = [
+  {
+    id: "cert-1",
+    title: "Oracle Java Foundations Associate",
+    organization: "Oracle",
+    date: "2025",
+    category: "Core CS & Programming",
+    summary: "Certified mastery of Java object-oriented programming, JVM fundamentals, exception handling, and core standard libraries.",
+    skills: ["Java", "OOP", "JVM & Core APIs"],
+    credentialUrl: "#"
+  },
+  {
+    id: "cert-2",
+    title: "MERN Full Stack Certification",
+    organization: "Ethnus",
+    date: "2025",
+    category: "Full Stack Web",
+    summary: "End-to-end full-stack web engineering covering MongoDB data modeling, Express.js REST APIs, React UI architecture, and Node.js runtimes.",
+    skills: ["MongoDB", "Express.js", "React", "Node.js"],
+    credentialUrl: "#"
+  },
+  {
+    id: "cert-3",
+    title: "Applied Machine Learning in Python",
+    organization: "University of Michigan",
+    date: "2025",
+    category: "AI & Machine Learning",
+    summary: "Supervised and unsupervised ML workflows in Scikit-Learn including model selection, cross-validation, regularization, and feature evaluation.",
+    skills: ["Scikit-Learn", "Python", "Model Evaluation"],
+    credentialUrl: "#"
+  },
+  {
+    id: "cert-4",
+    title: "Gen AI Academy",
+    organization: "Google Cloud",
+    date: "2026",
+    category: "AI & Cloud",
+    summary: "Hands-on training in generative AI foundations, prompt engineering, multimodal models, and building production-ready LLM workflows on Google Cloud.",
+    skills: ["Generative AI", "LLMs", "Google Cloud"],
+    credentialUrl: "#"
+  },
+  {
+    id: "cert-5",
+    title: "Graph Theory Programming Camp",
+    organization: "AlgoUniversity",
+    date: "2025",
+    category: "Algorithms & DSA",
+    summary: "Intensive algorithmic problem-solving covering graph traversals, shortest paths, spanning trees, network flow, and dynamic programming on trees.",
+    skills: ["Graph Algorithms", "Competitive Programming", "DSA"],
+    credentialUrl: "#"
+  },
+  {
+    id: "cert-6",
+    title: "Google IT Support Professional Certificate",
+    organization: "Google",
+    date: "2026",
+    category: "Systems & IT",
+    summary: "Foundational infrastructure skills across Linux administration, TCP/IP networking, DNS, system troubleshooting, and security fundamentals.",
+    skills: ["Linux", "Networking", "System Administration"],
+    credentialUrl: "#"
+  },
+  {
+    id: "cert-7",
+    title: "Russian as a Foreign Language",
+    organization: "Synergy University",
+    date: "2024",
+    category: "Language & Communication",
+    summary: "Structured academic coursework in Russian grammar, reading comprehension, and cross-cultural communication.",
+    skills: ["Russian Language", "Cross-Cultural Communication"],
+    credentialUrl: "#"
+  }
+];

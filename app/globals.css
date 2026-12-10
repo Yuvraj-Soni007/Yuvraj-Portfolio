@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+  
+  /* Custom Premium Extensions mapping to theme tags */
+  --color-bg-primary: var(--background);
+  --color-bg-secondary: var(--secondary);
+  --color-bg-card: var(--card);
+  --color-bg-glass: var(--glass-bg);
+  --color-border-primary: var(--border);
+  --color-text-primary: var(--foreground);
+  --color-text-secondary: var(--secondary-foreground);
+  --color-text-body: var(--muted-foreground);
+  --color-text-muted: var(--muted-text);
+  --color-brand-primary: var(--primary);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-accent: var(--accent-foreground);
+  --color-brand-light: var(--primary-light);
+  --color-brand-accent-light: var(--accent-light);
+  --color-electric-blue: var(--electric-blue);
+  --color-cyan: var(--cyan);
+  
+  --color-divider: var(--divider);
+  --color-accent-light: var(--accent-light);
+  --color-primary-light: var(--primary-light);
+  --color-muted-text: var(--muted-text);
+  --color-light-text: var(--light-text);
+  --color-highlight-text: var(--highlight-text);
+  
+  /* Shadows override mapping */
+  --shadow-sm: var(--shadow-sm-val);
+  --shadow-md: var(--shadow-md-val);
+  --shadow-lg: var(--shadow-lg-val);
+  --shadow-glow: var(--shadow-glow-val);
+}
+
+:root {
+  /* Space-inspired Dark Theme Palette */
+  --background: #050509;
+  --foreground: #F5F5FF;
+  --card: #0B0B18;
+  --card-foreground: #F5F5FF;
+  --popover: #0B0B18;
+  --popover-foreground: #F5F5FF;
+  --primary: #8B5CF6;
+  --brand-hover: #7C3AED;
+  --primary-foreground: #F5F5FF;
+  --secondary: #0B0B18;
+  --secondary-foreground: #E4E4F5;
+  --muted: #131326;
+  --muted-foreground: #A1A1B5;
+  --accent: #16162D;
+  --accent-foreground: #A78BFA;
+  --electric-blue: #268BFF;
+  --cyan: #21D4FD;
+  --destructive: #EF4444;
+  --destructive-foreground: #F5F5FF;
+  --border: #191930;
+  --input: #141428;
+  --ring: #8B5CF6;
+  --radius: 0.75rem;
+
+  /* Dark extensions */
+  --divider: #191930;
+  --accent-light: rgba(139, 92, 246, 0.16);
+  --primary-light: rgba(38, 139, 255, 0.12);
+  --muted-text: #8585A3;
+  --light-text: #62627E;
+  --highlight-text: #8B5CF6;
+  --glass-bg: rgba(11, 11, 24, 0.78);
+  
+  /* Atmospheric Shadows */
+  --shadow-sm-val: 0 2px 10px rgba(0, 0, 0, 0.55);
+  --shadow-md-val: 0 12px 30px rgba(0, 0, 0, 0.65);
+  --shadow-lg-val: 0 20px 44px rgba(139, 92, 246, 0.08);
+  --shadow-glow-val: 0 0 40px rgba(38, 139, 255, 0.12);
+}
+
+* {
+  border-color: var(--border);
+}
+
+body, section, header, nav, footer, card, .bg-bg-card, .bg-bg-primary, .bg-bg-secondary, .text-text-primary, .text-text-secondary, .text-text-body, .border-border-primary, .divider {
+  transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+  background-color: var(--background);
+  background-image: radial-gradient(rgba(139, 92, 246, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+  color: var(--foreground);
+  overflow-x: hidden;
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+/* Premium Webkit Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050509;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(161, 161, 181, 0.22);
+  border-radius: 9999px;
+  border: 2px solid #050509;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.45);
+}
+
+/* Restrained header blur utility */
+.glassmorphism {
+  background: rgba(5, 5, 9, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(139, 92, 246, 0.14);
+}
+
+/* Gradient Mesh Backgrounds */
+.bg-mesh-gradient {
+  background-color: var(--background);
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(139, 92, 246, 0.06) 0, transparent 50%), 
+    radial-gradient(at 50% 0%, rgba(38, 139, 255, 0.08) 0, transparent 50%), 
+    radial-gradient(at 100% 0%, rgba(33, 212, 253, 0.05) 0, transparent 50%);
+}
+
+/* Custom glow utility */
+.cursor-glow-element {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.07) 0%, rgba(38, 139, 255, 0.03) 40%, rgba(5, 5, 9, 0) 70%);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+}

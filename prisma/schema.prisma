@@ -1,0 +1,97 @@
+// Prisma schema for Yuvraj Soni Portfolio (PostgreSQL)
+// Docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ContactStatus {
+  NEW
+  READ
+  REPLIED
+  ARCHIVED
+}
+
+model Contact {
+  id            String        @id @default(uuid())
+  name          String
+  email         String
+  subject       String
+  message       String
+  status        ContactStatus @default(NEW)
+  emailSent     Boolean       @default(false)
+  emailProvider String?
+  emailError    String?
+  ipHash        String?
+  userAgent     String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@index([email])
+  @@index([status, createdAt])
+}
+
+model BlogPost {
+  id          String   @id @default(uuid())
+  title       String
+  slug        String   @unique
+  summary     String
+  content     String
+  published   Boolean  @default(false)
+  tags        String[]
+  readingTime String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([published, createdAt])
+}
+
+model Project {
+  id                 String   @id @default(uuid())
+  slug               String   @unique
+  title              String
+  description        String
+  liveUrl            String   @default("#")
+  githubUrl          String   @default("#")
+  tags               String[]
+  features           String[]
+  image              String   @default("")
+  timeline           String?
+  architecture       String?
+  challenges         String?
+  performance        String?
+  futureImprovements String?
+  codeSnippet        String?
+  featured           Boolean  @default(false)
+  sortOrder          Int      @default(0)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@index([featured, sortOrder])
+}
+
+model Certificate {
+  id            String   @id @default(uuid())
+  slug          String   @unique
+  title         String
+  organization  String
+  date          String
+  category      String?
+  summary       String?
+  skills        String[]
+  credentialUrl String   @default("#")
+  createdAt     DateTime @default(now())
+}
+
+model Analytics {
+  id           String   @id @default(uuid())
+  path         String   @unique
+  views        Int      @default(1)
+  lastViewedAt DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}

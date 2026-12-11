@@ -96,7 +96,7 @@ export default function Experience({ initialExperience = experienceData }: { ini
                     <div className="space-y-1.5">
                       {exp.achievements.map((ach, idx) => (
                         <div key={idx} className="flex items-start gap-2 text-xs text-text-body dark:text-zinc-400 leading-relaxed font-sans">
-                          <span className="text-brand-primary mt-1">√</span>
+                          <span className="text-[#21D4FD] mt-0.5 font-mono text-[11px]">✓</span>
                           <span>{ach}</span>
                         </div>
                       ))}

@@ -54,15 +54,17 @@ export default function About({ profile, projectsCount, certificatesCount }: Abo
           {/* Biography Block */}
           <div className="lg:col-span-7 space-y-6">
             <motion.div variants={itemVariants} className="space-y-4">
-              <h3 className="text-lg font-bold text-text-secondary dark:text-zinc-100">Building Intelligent Systems with Code</h3>
+              <h3 className="text-lg font-bold text-text-secondary dark:text-zinc-100">
+                Engineering Scalable Platforms &amp; Applied AI Systems
+              </h3>
               <p className="text-text-body dark:text-zinc-400 text-xs md:text-sm leading-relaxed font-sans">
-                I&apos;m Yuvraj Soni, a Computer Science student specializing in Artificial Intelligence and Machine Learning at Vellore Institute of Technology, Bhopal. My journey in tech is driven by a deep curiosity for how machines can learn, see, and reason — from training deep neural networks on thousands of images to building full-stack platforms that serve hundreds of concurrent users.
+                I&apos;m Yuvraj Soni, a Computer Science &amp; Engineering undergraduate specializing in Artificial Intelligence and Machine Learning at Vellore Institute of Technology, Bhopal (CGPA: 7.93). I design and ship production-oriented full-stack web applications and real-time ML pipelines—bridging clean API contracts with measurable runtime performance.
               </p>
               <p className="text-text-body dark:text-zinc-400 text-xs md:text-sm leading-relaxed font-sans">
-                I&apos;ve built projects and shipped production work spanning Docker-based code execution platforms (CodeForge), LLM-powered resume analytics (ResumeAI), real-time facial expression pipelines (MobileNetV3), cross-platform mobile apps in React Native, and real-time risk monitoring dashboards in Figma. My work combines machine learning rigor with full-stack craft across React, Node.js, Express, Flask, MongoDB, and MySQL.
+                Across internships and independent engineering builds, I have delivered cross-platform React Native workflows for 100+ volunteers with offline REST caching, designed adaptive telemetry dashboards in Figma cutting developer handoff time by 30%, engineered a Docker-sandboxed code execution judge, and trained 30 FPS MobileNetV3 computer vision pipelines at 94% validation accuracy.
               </p>
               <p className="text-text-body dark:text-zinc-400 text-xs md:text-sm leading-relaxed font-sans">
-                When I&apos;m not coding, I&apos;m exploring new papers in computer vision, contributing to open source, or learning Russian at Synergy University. I believe great software comes from understanding both the algorithms and the people who use them.
+                Outside core engineering across TypeScript, Python, Java, React, Next.js, Node.js, TensorFlow, and Docker, I serve as Floor Student Representative (FSR) for AY 2026–2027 and pursue structured Russian language study at Synergy University.
               </p>
             </motion.div>
 
@@ -118,36 +120,36 @@ export default function About({ profile, projectsCount, certificatesCount }: Abo
                   <div className="flex items-start gap-3">
                     <span className="text-brand-primary font-mono text-xs font-bold mt-0.5">→</span>
                     <div>
-                      <span className="text-[10px] font-mono text-text-muted uppercase tracking-wider">Focus Areas</span>
-                      <p className="text-xs text-text-body dark:text-zinc-300 mt-0.5">AI/ML, Deep Learning, Full Stack Web &amp; Mobile, UI/UX Systems</p>
+                      <span className="text-[10px] font-mono text-text-muted uppercase tracking-wider">Engineering Focus</span>
+                      <p className="text-xs text-text-body dark:text-zinc-300 mt-0.5">Full-Stack Web (Next.js / React / Node.js), Mobile (React Native), Applied AI &amp; Computer Vision</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
                     <span className="text-brand-primary font-mono text-xs font-bold mt-0.5">→</span>
                     <div>
                       <span className="text-[10px] font-mono text-text-muted uppercase tracking-wider">Core Technologies</span>
-                      <p className="text-xs text-text-body dark:text-zinc-300 mt-0.5">Python, Java, C++, React.js, React Native, Node.js, TensorFlow, PyTorch, Docker</p>
+                      <p className="text-xs text-text-body dark:text-zinc-300 mt-0.5">TypeScript, Python, Java, C++, React, Next.js, Node.js, Flask, TensorFlow, PyTorch, Docker</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
                     <span className="text-brand-primary font-mono text-xs font-bold mt-0.5">→</span>
                     <div>
-                      <span className="text-[10px] font-mono text-text-muted uppercase tracking-wider">Currently Learning</span>
-                      <p className="text-xs text-text-body dark:text-zinc-300 mt-0.5">Advanced Computer Vision, System Design, Cloud Architecture</p>
+                      <span className="text-[10px] font-mono text-text-muted uppercase tracking-wider">Systems &amp; Data</span>
+                      <p className="text-xs text-text-body dark:text-zinc-300 mt-0.5">PostgreSQL, Supabase (Auth / RLS / Storage), MongoDB, MySQL, REST APIs, Container Isolation</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
                     <span className="text-brand-primary font-mono text-xs font-bold mt-0.5">→</span>
                     <div>
                       <span className="text-[10px] font-mono text-text-muted uppercase tracking-wider">Languages</span>
-                      <p className="text-xs text-text-body dark:text-zinc-300 mt-0.5">English, Hindi, Russian (Learning)</p>
+                      <p className="text-xs text-text-body dark:text-zinc-300 mt-0.5">English (Professional), Hindi (Native), Russian (Academic Coursework)</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
                     <span className="text-brand-primary font-mono text-xs font-bold mt-0.5">→</span>
                     <div>
-                      <span className="text-[10px] font-mono text-text-muted uppercase tracking-wider">Career Goal</span>
-                      <p className="text-xs text-text-body dark:text-zinc-300 mt-0.5">Software Engineer at a top tech company, building AI-powered products at scale</p>
+                      <span className="text-[10px] font-mono text-text-muted uppercase tracking-wider">Target Roles</span>
+                      <p className="text-xs text-text-body dark:text-zinc-300 mt-0.5">Software Engineer, Full-Stack Developer, or Applied AI/ML Engineer building reliable products at scale</p>
                     </div>
                   </div>
                 </div>

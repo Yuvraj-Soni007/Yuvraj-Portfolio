@@ -41,7 +41,7 @@ export default function Certificates({ initialCertificates = certificatesData }:
             Certifications
           </h2>
           <p className="mt-3 text-xs md:text-sm text-[#A1A1B5] max-w-2xl mx-auto font-sans">
-            {initialCertificates.length} verified industry and university credentials spanning Full Stack Web Development, AI/ML, Generative AI, Algorithms, and Core Systems.
+            {initialCertificates.length} verified industry and academic credentials across Software Engineering, Generative AI, Machine Learning, Algorithms, and Systems Infrastructure.
           </p>
           <div className="mt-3 h-1 w-12 rounded bg-gradient-to-r from-[#8B5CF6] to-[#21D4FD] mx-auto" />
         </div>
@@ -71,7 +71,7 @@ export default function Certificates({ initialCertificates = certificatesData }:
                       {cert.title}
                     </h3>
                     <div className="text-[10px] font-mono text-[#21D4FD] uppercase mt-1">
-                      Issuer: {cert.organization}
+                      {cert.organization}
                     </div>
                   </div>
 

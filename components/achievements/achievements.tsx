@@ -17,74 +17,74 @@ const MILESTONE_THEMES = [
 
 const LEADERSHIP_ACHIEVEMENT = {
   role: "Floor Student Representative (FSR)",
-  scope: "Hostel Block Floor • Student Leadership",
+  scope: "Hostel Block Floor • Campus Governance",
   tenure: "Academic Year 2026–2027",
   summary:
-    "Elected/appointed student representative for the hostel block floor during Academic Year 2026–2027, acting as the primary bridge between floor residents, the Faculty in Residence (FR), and the Hostel Committee.",
+    "Appointed Floor Student Representative (FSR) for the hostel block floor for Academic Year 2026–2027, serving as the primary operational liaison between floor residents, the Faculty in Residence (FR), and the Hostel Committee.",
   highlights: [
-    "Conducted regular coordination and review meetings with the Faculty in Residence (FR) and the Hostel Committee to represent resident feedback and resolve floor-level operational matters.",
-    "Planned, organized, and managed floor and hostel-wide student events, coordinating schedules, logistics, and resident participation end-to-end.",
-    "Contributed new innovative ideas and student-centric initiatives to enhance community engagement, residential collaboration, and floor life.",
-    "Collaborated across peer representatives and faculty coordinators to foster an inclusive, well-managed hostel environment."
+    "Conducted structured review and coordination meetings with the Faculty in Residence (FR) and the Hostel Committee to escalate resident feedback and resolve operational issues.",
+    "Planned, organized, and executed floor and hostel-wide student events, owning scheduling, logistics, and resident participation end-to-end.",
+    "Introduced student-centric initiatives and innovative community programming to strengthen engagement and day-to-day floor coordination.",
+    "Partnered with peer floor representatives and faculty coordinators to maintain an inclusive, accountable residential environment."
   ]
 } as const;
 
 const ACHIEVEMENTS_DATA = [
   {
-    title: "94% Accuracy on 35,887 Facial Images",
-    subtitle: "MobileNetV3 Real-Time 30 FPS Pipeline",
+    title: "94% Accuracy at 30 FPS Real-Time",
+    subtitle: "MobileNetV3 Emotion Recognition",
     description:
-      "Trained MobileNetV3 across 7 emotion classes, reducing model training time by 25% while delivering real-time facial expression detection at 30 FPS.",
+      "Trained a quantized MobileNetV3 classifier on 35,887 facial images across 7 classes, cutting training time by 25% with OpenCV CPU inference at 30 FPS.",
     icon: Star,
     color: "text-[#21D4FD]",
     bgColor: "bg-[#21D4FD]/10",
     borderColor: "border-[#21D4FD]/25"
   },
   {
-    title: "40% Boost in Resume Keyword Alignment",
-    subtitle: "ResumeAI LLM & ATS Matching Engine",
+    title: "+40% ATS Keyword Alignment",
+    subtitle: "ResumeAI Matching Engine",
     description:
-      "Evaluates candidate fit across 15+ metrics using Large Language Models, semantic job-description matching, and ATS scoring.",
+      "Built an LLM and vector similarity rubric evaluating resumes across 15+ structured hiring signals against target role descriptions.",
     icon: Cpu,
     color: "text-[#8B5CF6]",
     bgColor: "bg-[#8B5CF6]/10",
     borderColor: "border-[#8B5CF6]/25"
   },
   {
-    title: "100+ Volunteers & 8+ Cached REST APIs",
+    title: "100+ Active Volunteers Onboarded",
     subtitle: "Queens Of Change Foundation",
     description:
-      "Developed cross-platform mobile features enabling 100+ community volunteers to discover and register for outreach programs with full offline functionality.",
+      "Shipped cross-platform React Native outreach and registration workflows backed by 8+ cached REST APIs with offline resilience.",
     icon: Zap,
     color: "text-[#268BFF]",
     bgColor: "bg-[#268BFF]/10",
     borderColor: "border-[#268BFF]/25"
   },
   {
-    title: "30% Faster Developer Handoff",
+    title: "30% Faster Frontend Handoff",
     subtitle: "Zetheta Algorithms Private Limited",
     description:
-      "Designed an adaptive real-time risk monitoring dashboard with 15+ interactive wireframes and a reusable Figma component library.",
+      "Designed an adaptive real-time risk-monitoring dashboard spanning 15+ telemetry wireframes and a standardized Figma component library.",
     icon: Shield,
     color: "text-[#21D4FD]",
     bgColor: "bg-[#21D4FD]/10",
     borderColor: "border-[#21D4FD]/25"
   },
   {
-    title: "7.93 B.Tech CGPA (AI/ML)",
+    title: "7.93 CGPA • B.Tech CSE (AI/ML)",
     subtitle: "Vellore Institute of Technology, Bhopal",
     description:
-      "Maintained a strong 7.93 CGPA in Computer Science and Engineering (AI/ML) alongside graph theory and full-stack engineering credentials.",
+      "Maintained strong academic standing in AI & Machine Learning alongside verified credentials from Oracle, Google Cloud, and University of Michigan.",
     icon: Trophy,
     color: "text-[#8B5CF6]",
     bgColor: "bg-[#8B5CF6]/10",
     borderColor: "border-[#8B5CF6]/25"
   },
   {
-    title: "Appraisal Letter & Letter of Recommendation",
+    title: "Appraisal & Recommendation Letter",
     subtitle: "Shwetansh Welfare And Educational Trust",
     description:
-      "Produced 25+ digital posters and multi-channel campaign creatives, earning an official Appraisal Letter and Letter of Recommendation for leadership.",
+      "Led delivery of 25+ multi-channel campaign creatives and outreach assets, earning formal organizational appraisal and recommendation.",
     icon: Layout,
     color: "text-[#268BFF]",
     bgColor: "bg-[#268BFF]/10",

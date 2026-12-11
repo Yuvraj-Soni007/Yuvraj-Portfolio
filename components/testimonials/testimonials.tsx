@@ -4,7 +4,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
 import { testimonialsData } from "@/data";
-import { ChevronLeft, ChevronRight, Star } from "lucide-react";
+import { ChevronLeft, ChevronRight, Award, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 
@@ -61,13 +61,19 @@ export default function Testimonials() {
 
               {/* Client Profile details */}
               <div className="flex items-center gap-4 border-t border-divider dark:border-zinc-900/60 pt-6">
-                <Image
-                  src={current.avatar}
-                  alt={current.clientName}
-                  width={40}
-                  height={40}
-                  className="rounded-full object-cover border border-border-primary dark:border-zinc-800"
-                />
+                {current.avatar ? (
+                  <Image
+                    src={current.avatar}
+                    alt={current.clientName}
+                    width={40}
+                    height={40}
+                    className="rounded-full object-cover border border-border-primary dark:border-zinc-800"
+                  />
+                ) : (
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#8B5CF6]/35 bg-[#8B5CF6]/10 text-[#21D4FD]">
+                    <Award size={18} />
+                  </div>
+                )}
                 <div>
                   <h4 className="text-xs font-bold text-text-secondary dark:text-zinc-100 uppercase tracking-wider">
                     {current.clientName}

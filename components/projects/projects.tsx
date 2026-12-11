@@ -423,7 +423,7 @@ export default function Projects({ initialProjects = projectsData, githubUrl }: 
               Featured Projects &amp; Engineering Archive
             </h2>
             <p className="mt-2.5 text-xs md:text-sm text-[#A1A1B5] max-w-2xl font-sans">
-              Production-oriented systems across distributed execution, LLM evaluation pipelines, computer vision, and full-stack web architecture.
+              Production-oriented systems spanning isolated code execution, LLM matching pipelines, real-time computer vision, and full-stack web architecture.
             </p>
             <div className="mt-3 h-1 w-12 rounded bg-gradient-to-r from-[#8B5CF6] to-[#21D4FD] mx-auto md:mx-0" />
           </div>

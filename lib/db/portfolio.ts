@@ -51,9 +51,9 @@ const DEFAULT_PROFILE: PublicProfile = {
   full_name: "Yuvraj Soni",
   professional_title: "Full Stack Web Developer & AI/ML Engineer",
   short_bio:
-    "Full Stack Web Developer & B.Tech CSE (AI/ML) student at VIT Bhopal, crafting scalable web applications with React, Next.js, Node.js, and TypeScript—alongside deep learning and computer vision systems.",
+    "Full Stack Web Developer & B.Tech CSE (AI/ML) undergraduate at VIT Bhopal (CGPA: 7.93), engineering scalable Next.js, React, Node.js, and TypeScript platforms alongside real-time deep learning systems.",
   detailed_bio:
-    "Computer Science student specializing in Artificial Intelligence and Machine Learning at Vellore Institute of Technology, Bhopal.",
+    "Computer Science undergraduate specializing in Artificial Intelligence and Machine Learning at Vellore Institute of Technology, Bhopal, building full-stack platforms, cross-platform mobile apps, and real-time computer vision pipelines.",
   location: "Bhopal, India",
   email: SOCIAL_LINKS.email,
   phone: SOCIAL_LINKS.phone,
@@ -108,17 +108,17 @@ const DEFAULT_ACHIEVEMENTS: AchievementItem[] = [
   {
     id: "ach-fsr",
     title: "Floor Student Representative (FSR)",
-    subtitle: "Hostel Block Floor • Student Leadership",
+    subtitle: "Hostel Block Floor • Campus Governance",
     organization: "VIT Bhopal Hostel Administration",
     category: "Campus Leadership",
     tenure: "Academic Year 2026–2027",
     description:
-      "Elected/appointed student representative for the hostel block floor during Academic Year 2026–2027, acting as the primary bridge between floor residents, the Faculty in Residence (FR), and the Hostel Committee.",
+      "Appointed Floor Student Representative (FSR) for the hostel block floor for Academic Year 2026–2027, serving as the primary operational liaison between floor residents, the Faculty in Residence (FR), and the Hostel Committee.",
     highlights: [
-      "Conducted regular coordination and review meetings with the Faculty in Residence (FR) and the Hostel Committee to represent resident feedback and resolve floor-level operational matters.",
-      "Planned, organized, and managed floor and hostel-wide student events, coordinating schedules, logistics, and resident participation end-to-end.",
-      "Contributed new innovative ideas and student-centric initiatives to enhance community engagement, residential collaboration, and floor life.",
-      "Collaborated across peer representatives and faculty coordinators to foster an inclusive, well-managed hostel environment.",
+      "Conducted structured review and coordination meetings with the Faculty in Residence (FR) and the Hostel Committee to escalate resident feedback and resolve operational issues.",
+      "Planned, organized, and executed floor and hostel-wide student events, owning scheduling, logistics, and resident participation end-to-end.",
+      "Introduced student-centric initiatives and innovative community programming to strengthen engagement and day-to-day floor coordination.",
+      "Partnered with peer floor representatives and faculty coordinators to maintain an inclusive, accountable residential environment.",
     ],
     is_featured: true,
     published: true,

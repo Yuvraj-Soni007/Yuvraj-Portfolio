@@ -69,7 +69,7 @@ export interface Testimonial {
   company: string;
   review: string;
   rating: number;
-  avatar: string;
+  avatar?: string;
 }
 
 export interface Certificate {

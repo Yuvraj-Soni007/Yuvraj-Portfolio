@@ -27,9 +27,9 @@ export const projectsData: Project[] = [
     stackDecisions:
       "Chose ephemeral Docker containers with `--network none`, `--cap-drop ALL`, and cgroup memory/PID caps over OS-level subprocesses for kernel isolation, paired with an async Node.js queue to decouple request ingestion from worker execution.",
     challenges:
-      "Preventing hostile submissions (infinite loops, fork bombs, disk exhaustion). Solved by dropping 100% Linux capabilities, setting strict PID limits, memory capping (256MB), and read-only container mounts.",
+      "Preventing hostile submissions (infinite loops, fork bombs, disk exhaustion) by dropping 100% Linux capabilities, enforcing a 20-PID ceiling, capping memory at 256MB, and mounting read-only workspaces.",
     performance:
-      "Delivers sub-second execution analytics across automated test-case suites with isolated container sandboxing.",
+      "Evaluates multi-language submissions with sub-second verdict analytics across automated test-case suites inside isolated containers.",
     futureImprovements:
       "Support interactive stdin/stdout debugging streams via WebSockets and add native toolchains for Rust and Go.",
     codeSnippet: `// Hardening submission container execution
@@ -103,9 +103,9 @@ docker_run_args = [
     stackDecisions:
       "Paired Python/Flask ML services with cosine vector embeddings and layout-aware markdown normalization instead of keyword regexes, isolating heavy NLP inference behind clean REST contracts consumed by React.",
     challenges:
-      "Handling inconsistent multi-column resume layouts during text extraction. Solved by normalizing document blocks into structured markdown sections prior to LLM evaluation.",
+      "Normalizing inconsistent multi-column resume PDFs into clean section hierarchies prior to LLM entity extraction to prevent cross-column text scrambling.",
     performance:
-      "Evaluates candidate fit across 15+ structured metrics and boosts resume keyword alignment by up to 40%.",
+      "Scores candidate alignment across 15+ structured hiring metrics while increasing target keyword coverage by up to 40%.",
     futureImprovements:
       "Add automated career roadmap generation recommending tailored projects and certifications for missing role skills.",
     codeSnippet: `def compute_ats_score(resume_text, job_desc):
@@ -168,9 +168,9 @@ docker_run_args = [
     stackDecisions:
       "Selected MobileNetV3 with depthwise separable convolutions and squeeze-and-excitation blocks over ResNet50/VGG16, paired with pre-fetched `tf.data` pipelines and OpenCV ROI cropping to keep inference lightweight.",
     challenges:
-      "Balancing high accuracy across 7 emotion classes with low-latency CPU inference. Solved by leveraging MobileNetV3 depthwise separable convolutions and streamlining frame preprocessing.",
+      "Maintaining high multi-class expression accuracy under real-time CPU budgets by adopting MobileNetV3 depthwise separable convolutions and streamlined OpenCV frame preprocessing.",
     performance:
-      "94% validation accuracy on 35,887 images, 25% faster training time, and steady real-time inference at 30 FPS.",
+      "Achieves 94% validation accuracy across 35,887 images and 7 classes while accelerating training by 25% and running at 30 FPS.",
     futureImprovements:
       "Integrate temporal smoothing with lightweight sequence models to stabilize frame-by-frame expression transitions.",
     codeSnippet: `# Optimized real-time frame inference pipeline
@@ -229,9 +229,9 @@ predictions = emotion_model.predict(normalized, verbose=0)`,
     stackDecisions:
       "Combined multi-descriptor classical texture statistics (Gabor/LBP/GLCM) with PCA/LDA and SVM alongside GrabCut/Watershed segmentation for interpretable geometry extraction without requiring massive labeled defect datasets.",
     challenges:
-      "Shadows, moisture, and dust mimicking concrete cracks. Solved by combining edge detectors with color segmentation (GrabCut) and texture analysis to filter false positives.",
+      "Filtering surface stains, shadows, and aggregate noise from true structural fractures by pairing oriented edge descriptors with GrabCut segmentation and GLCM texture features.",
     performance:
-      "Detects structural defects with 91.4% classification accuracy. Stereo depth estimation achieves sub-millimeter precision on crack width measurements.",
+      "Reaches 91.4% defect classification accuracy alongside sub-millimeter stereo crack width estimation.",
     futureImprovements:
       "Port feature extraction layers to C++ for GPU acceleration on UAV inspection feeds.",
     codeSnippet: `def extract_texture_features(gray_img):
@@ -291,9 +291,9 @@ predictions = emotion_model.predict(normalized, verbose=0)`,
     stackDecisions:
       "Used Next.js App Router ISR (`revalidate = 60`) with cookie-free public Supabase reads, dynamic client imports for below-the-fold sections and Three.js, and decoupled DB persistence before transactional email dispatch.",
     challenges:
-      "Optimizing 3D rendering elements and below-the-fold sections to prevent main-thread blocking. Solved via Next.js dynamic imports with skeleton fallbacks and reduced-motion guards.",
+      "Eliminating main-thread blocking from interactive 3D visuals and below-the-fold sections using Next.js dynamic imports, skeleton fallbacks, and reduced-motion guards.",
     performance:
-      "Code-split dynamic imports reduce initial bundle overhead and keep scroll/animation transitions responsive across desktop and mobile.",
+      "Code-split dynamic imports reduce initial JS payload overhead and sustain smooth scroll transitions across desktop and mobile.",
     futureImprovements:
       "Add MDX-powered long-form engineering case studies with interactive architecture diagrams.",
     codeSnippet: `// Dynamic import of ThreeJS canvas to bypass Server Side Rendering
@@ -348,8 +348,9 @@ const Canvas3D = dynamic(() => import("./canvas-3d"), { ssr: false });`,
     stackDecisions:
       "Adopted Deep Q-Learning with an experience replay buffer and periodic target-network updates paired with step-wise constraint reward shaping to supply dense gradient feedback.",
     challenges:
-      "Sparse rewards during early training cycles leading to slow agent convergence. Mitigated by applying step-wise reward shaping for correct cell placements.",
-    performance: "Agent solves 9x9 puzzles with an 89.2% success rate, taking less than 40 steps on average.",
+      "Overcoming sparse win/loss exploration signals across 9x9 puzzle trees by introducing dense step-wise constraint reward shaping.",
+    performance:
+      "Solves 9x9 Sudoku boards at an 89.2% success rate in fewer than 40 steps on average.",
     futureImprovements: "Upgrade to Double DQN (DDQN) or Dueling DQN to eliminate overestimation of Q-values.",
     codeSnippet: `def calculate_reward(board, action, is_valid):
     if not is_valid:
@@ -403,8 +404,9 @@ const Canvas3D = dynamic(() => import("./canvas-3d"), { ssr: false });`,
     stackDecisions:
       "Used transfer learning on MobileNetV2 with aggressive geometric/photometric augmentation served via a lightweight Flask prediction API and React drag-and-drop frontend.",
     challenges:
-      "Model overfitting to lighting conditions of training datasets. Addressed by applying extensive image augmentation (flips, rotations, brightness shifts).",
-    performance: "CNN achieves a 93.8% validation accuracy across 10 classes of healthy/diseased tomato leaves.",
+      "Preventing overfitting to studio lighting variations through geometric and photometric augmentation (flips, rotations, and brightness jitter).",
+    performance:
+      "Delivers 93.8% validation accuracy across 10 healthy and diseased tomato leaf classes.",
     futureImprovements: "Implement client-side inference using TensorFlow.js to enable offline usage without backend latency.",
     codeSnippet: `model = tf.keras.models.Sequential([
     tf.keras.applications.MobileNetV2(input_shape=(224, 224, 3), include_top=False),
@@ -457,8 +459,9 @@ const Canvas3D = dynamic(() => import("./canvas-3d"), { ssr: false });`,
     stackDecisions:
       "Implemented MongoDB compound text indexes (`{ title: 'text', category: 1 }`) alongside HTTP cache-control headers and debounced React filter controls rather than unindexed collection scans.",
     challenges:
-      "Slow product catalog load times under heavy traffic. Solved by implementing index lookups in MongoDB and adding cache control headers.",
-    performance: "Handles up to 500 concurrent active users. Average API response times reduced from 120ms to 45ms.",
+      "Eliminating slow catalog regex scans under concurrent browsing load by introducing compound MongoDB text indexes and HTTP cache headers.",
+    performance:
+      "Sustains 500+ concurrent active users while cutting average catalog API response time from 120ms to 45ms (+35% faster overall).",
     futureImprovements: "Integrate Stripe Payment Gateway and add automated order invoice PDF generation.",
     codeSnippet: `// Schema indexing for faster search queries
 const ProductSchema = new mongoose.Schema({
@@ -500,12 +503,12 @@ export const experienceData: Experience[] = [
     period: "Nov 2026 – Present",
     location: "Remote",
     responsibilities: [
-      "Developed cross-platform mobile features enabling 100+ community volunteers to discover and register for local outreach programs",
-      "Integrated 8+ backend REST APIs with local caching, reducing data sync latency and maintaining full offline functionality"
+      "Engineered cross-platform React Native workflows enabling community volunteers to discover, filter, and register for outreach programs.",
+      "Integrated 8+ RESTful backend endpoints with client-side persistence and optimistic caching for unreliable network environments."
     ],
     achievements: [
-      "Enabled 100+ active community volunteers with seamless mobile program discovery & registration",
-      "Maintained full offline functionality across 8+ integrated REST endpoints via local caching"
+      "Onboarded 100+ active community volunteers onto the production mobile registration flow.",
+      "Preserved uninterrupted offline read/write continuity across 8+ synced API endpoints while lowering sync latency."
     ]
   },
   {
@@ -516,12 +519,12 @@ export const experienceData: Experience[] = [
     period: "Aug 2026 – Sept 2026",
     location: "Remote",
     responsibilities: [
-      "Designed an adaptive real-time risk monitoring dashboard system with 15+ interactive wireframes and a reusable Figma component library",
-      "Streamlined front-end developer handoff by 30% while structuring complex telemetry into clear visual alerts for rapid risk assessment"
+      "Designed an adaptive real-time risk-monitoring dashboard spanning 15+ interactive telemetry views and incident alert states.",
+      "Standardized responsive grids, severity tokens, and UI components inside a modular Figma design library tailored for engineering handoff."
     ],
     achievements: [
-      "Delivered 15+ interactive wireframes and a reusable Figma component library",
-      "Reduced front-end developer handoff time by 30% with clear telemetry alert hierarchies"
+      "Accelerated front-end developer handoff turnaround by 30% through documented component states and responsive specs.",
+      "Distilled dense real-time operational telemetry into scannable visual alert hierarchies across 15+ screens."
     ]
   },
   {
@@ -532,12 +535,12 @@ export const experienceData: Experience[] = [
     period: "Apr 2025 – Oct 2025",
     location: "Remote",
     responsibilities: [
-      "Directed visual branding and produced 25+ digital posters, social creatives, and event assets across multi-channel outreach campaigns",
-      "Coordinated design team deliverables and maintained brand consistency across outreach programs"
+      "Led visual direction and brand consistency across outreach campaigns, student workshops, and digital communication channels.",
+      "Managed review cycles, asset templates, and delivery timelines across the volunteer design team."
     ],
     achievements: [
-      "Awarded an official Appraisal Letter and Letter of Recommendation in recognition of consistent design execution and team leadership",
-      "Produced 25+ digital posters, social creatives, and multi-channel event assets"
+      "Delivered 25+ digital posters, social creatives, and event branding kits on deadline across recurring outreach initiatives.",
+      "Awarded an official Appraisal Letter and Letter of Recommendation for execution quality and team leadership."
     ]
   }
 ];
@@ -545,41 +548,41 @@ export const experienceData: Experience[] = [
 export const servicesData: Service[] = [
   {
     id: "srv-1",
-    title: "Full Stack & Mobile Development",
+    title: "Full-Stack Web & Mobile Engineering",
     description:
-      "End-to-end web and cross-platform mobile application development using React.js, React Native, Next.js, Node.js, Express.js, Flask, MongoDB, and MySQL.",
+      "Building scalable web platforms and cross-platform mobile applications with Next.js, React, React Native, TypeScript, Node.js, Flask, PostgreSQL, and MongoDB.",
     icon: "Code",
     features: [
-      "React.js, Next.js & React Native cross-platform apps",
-      "Node.js, Express.js & Flask RESTful APIs",
-      "MongoDB & MySQL database architecture with JWT Auth",
-      "Offline-first caching & responsive UI/UX"
+      "SSR/ISR web apps in Next.js, React & TypeScript",
+      "Cross-platform React Native apps with offline state sync",
+      "Schema-validated REST APIs (Node.js, Express, Flask)",
+      "PostgreSQL, Supabase RLS, MongoDB & MySQL modeling"
     ]
   },
   {
     id: "srv-2",
-    title: "AI, Machine Learning & NLP",
+    title: "Applied AI, LLMs & NLP Systems",
     description:
-      "Development of intelligent systems using TensorFlow, PyTorch, Scikit Learn, and Large Language Models for real-world automation and analytics.",
+      "Engineering production-oriented machine learning services, semantic document-matching engines, and containerized model runtimes with PyTorch, TensorFlow, and Docker.",
     icon: "Cpu",
     features: [
-      "Deep Learning models with TensorFlow & PyTorch",
-      "LLM & NLP pipelines for semantic matching & scoring",
-      "Real-time inference optimization & model quantization",
-      "Containerized model serving with Docker"
+      "Custom deep learning training & inference pipelines",
+      "LLM structured extraction & cosine vector matching",
+      "Latency optimization & memory-bounded model serving",
+      "Dockerized multi-language execution & sandboxing"
     ]
   },
   {
     id: "srv-3",
-    title: "Computer Vision & UI/UX Systems",
+    title: "Computer Vision & Product UI Systems",
     description:
-      "End-to-end computer vision pipelines with OpenCV alongside adaptive Figma design systems and developer-ready interactive wireframes.",
+      "Delivering real-time OpenCV detection pipelines alongside modular Figma design systems built for fast, zero-friction engineering handoff.",
     icon: "Terminal",
     features: [
-      "Real-time facial expression & image classification",
-      "Segmentation, feature extraction & stereo depth pipelines",
-      "Reusable Figma component libraries & interactive wireframes",
-      "Data visualization & telemetry alert dashboards"
+      "Real-time facial & defect detection at 30 FPS",
+      "Texture analysis, segmentation & stereo depth pipelines",
+      "Tokenized Figma component libraries & clickable specs",
+      "High-contrast telemetry dashboards & data UIs"
     ]
   }
 ];
@@ -589,11 +592,10 @@ export const testimonialsData: Testimonial[] = [
     id: "test-1",
     clientName: "Shwetansh Welfare And Educational Trust",
     role: "Appraisal & Letter of Recommendation",
-    company: "SWET Design Leadership",
+    company: "Design Leadership • Apr 2025 – Oct 2025",
     review:
-      "Awarded an official Appraisal Letter and Letter of Recommendation in recognition of consistent design execution, 25+ outreach campaign creatives, and design team leadership.",
-    rating: 5,
-    avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=150&auto=format&fit=crop"
+      "Awarded an official Appraisal Letter and Letter of Recommendation for leading the design team across 25+ multi-channel campaign creatives, maintaining brand consistency, and delivering reliably on schedule.",
+    rating: 5
   }
 ];
 
@@ -604,8 +606,8 @@ export const certificatesData: Certificate[] = [
     organization: "Oracle",
     date: "2025",
     category: "Core CS & Programming",
-    summary: "Certified mastery of Java object-oriented programming, JVM fundamentals, exception handling, and core standard libraries.",
-    skills: ["Java", "OOP", "JVM & Core APIs"],
+    summary: "Validated proficiency in Java object-oriented architecture, JVM execution fundamentals, exception handling, and core standard APIs.",
+    skills: ["Java", "Object-Oriented Design", "JVM Fundamentals"],
     credentialUrl: "#"
   },
   {
@@ -613,8 +615,8 @@ export const certificatesData: Certificate[] = [
     title: "MERN Full Stack Certification",
     organization: "Ethnus",
     date: "2025",
-    category: "Full Stack Web",
-    summary: "End-to-end full-stack web engineering covering MongoDB data modeling, Express.js REST APIs, React UI architecture, and Node.js runtimes.",
+    category: "Full-Stack Engineering",
+    summary: "Completed intensive full-stack training spanning MongoDB schema design, Express.js REST services, React interfaces, and Node.js runtimes.",
     skills: ["MongoDB", "Express.js", "React", "Node.js"],
     credentialUrl: "#"
   },
@@ -623,8 +625,8 @@ export const certificatesData: Certificate[] = [
     title: "Applied Machine Learning in Python",
     organization: "University of Michigan",
     date: "2025",
-    category: "AI & Machine Learning",
-    summary: "Supervised and unsupervised ML workflows in Scikit-Learn including model selection, cross-validation, regularization, and feature evaluation.",
+    category: "Machine Learning",
+    summary: "Built and evaluated supervised and unsupervised models in Scikit-Learn with cross-validation, regularization, and feature engineering.",
     skills: ["Scikit-Learn", "Python", "Model Evaluation"],
     credentialUrl: "#"
   },
@@ -633,8 +635,8 @@ export const certificatesData: Certificate[] = [
     title: "Gen AI Academy",
     organization: "Google Cloud",
     date: "2026",
-    category: "AI & Cloud",
-    summary: "Hands-on training in generative AI foundations, prompt engineering, multimodal models, and building production-ready LLM workflows on Google Cloud.",
+    category: "Generative AI & Cloud",
+    summary: "Completed hands-on engineering labs in generative AI workflows, prompt design, multimodal systems, and LLM integration on Google Cloud.",
     skills: ["Generative AI", "LLMs", "Google Cloud"],
     credentialUrl: "#"
   },
@@ -644,7 +646,7 @@ export const certificatesData: Certificate[] = [
     organization: "AlgoUniversity",
     date: "2025",
     category: "Algorithms & DSA",
-    summary: "Intensive algorithmic problem-solving covering graph traversals, shortest paths, spanning trees, network flow, and dynamic programming on trees.",
+    summary: "Intensive algorithmic problem-solving bootcamp covering graph traversals, shortest paths, spanning trees, network flow, and tree DP.",
     skills: ["Graph Algorithms", "Competitive Programming", "DSA"],
     credentialUrl: "#"
   },
@@ -653,8 +655,8 @@ export const certificatesData: Certificate[] = [
     title: "Google IT Support Professional Certificate",
     organization: "Google",
     date: "2026",
-    category: "Systems & IT",
-    summary: "Foundational infrastructure skills across Linux administration, TCP/IP networking, DNS, system troubleshooting, and security fundamentals.",
+    category: "Systems & Infrastructure",
+    summary: "Applied systems training covering Linux administration, TCP/IP networking, DNS, diagnostics, and security fundamentals.",
     skills: ["Linux", "Networking", "System Administration"],
     credentialUrl: "#"
   },
@@ -663,8 +665,8 @@ export const certificatesData: Certificate[] = [
     title: "Russian as a Foreign Language",
     organization: "Synergy University",
     date: "2024",
-    category: "Language & Communication",
-    summary: "Structured academic coursework in Russian grammar, reading comprehension, and cross-cultural communication.",
+    category: "Language Studies",
+    summary: "Structured university coursework in Russian grammar, reading comprehension, and cross-cultural communication.",
     skills: ["Russian Language", "Cross-Cultural Communication"],
     credentialUrl: "#"
   }

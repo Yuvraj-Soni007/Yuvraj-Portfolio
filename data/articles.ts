@@ -3,25 +3,25 @@ import { BlogPost } from "@/types";
 export const technicalArticles: BlogPost[] = [
   {
     id: "blog-1",
-    title: "Building Scalable AI Pipelines with Next.js & PyTorch",
+    title: "Architecting Low-Latency AI Pipelines with Next.js & Python Workers",
     slug: "building-scalable-ai-pipelines",
     summary:
-      "How to decouple Next.js API gateways from Python inference workers for low-latency ML pipelines—covering tensor preprocessing, embedding caching, and container isolation.",
-    content: `## Why Decouple Next.js from PyTorch Workers
+      "Architectural blueprint for decoupling Next.js API gateways from Python inference services—eliminating cold-start spikes via warm weights, Zod contracts, and payload-hash caching.",
+    content: `## Why Decouple Next.js Gateways from ML Inference Workers
 
-Modern AI web applications combine fast, interactive React UIs with heavy tensor computation. Running large model inference inside the same serverless request lifecycle that serves UI pages causes cold-start spikes, memory exhaustion, and unpredictable latency.
+Modern AI products combine responsive React interfaces with compute-intensive tensor inference. Running PyTorch or TensorFlow weights inside the same serverless request lifecycle that renders pages causes memory pressure, cold-start latency spikes, and timeout failures under load.
 
-The cleanest production pattern separates responsibilities into two distinct tiers:
-- **Next.js App Router BFF (Backend-for-Frontend)**: Handles Zod request validation, authentication, rate limiting, and response caching.
-- **Dedicated Python Inference Service (Flask / FastAPI + PyTorch / TensorFlow)**: Keeps compiled model weights warm in memory and executes batched tensor operations.
+A cleaner production architecture separates control-plane orchestration from compute-plane execution:
+- **Next.js App Router BFF (Backend-for-Frontend)**: Enforces Zod schema validation, authentication, IP rate limiting, and response caching at the edge/API boundary.
+- **Dedicated Python Inference Worker (Flask / PyTorch / TensorFlow)**: Keeps quantized model weights warm in process memory and serves batched forward passes over strict JSON contracts.
 
 ### 1. Eliminating Preprocessing & Cold-Start Bottlenecks
 
-In real-time computer vision and NLP pipelines—such as facial expression classification at 30 FPS or semantic resume-to-job matching—preprocessing often consumes as much time as the forward pass itself.
+In computer vision and NLP systems—such as real-time 30 FPS facial expression detection or multi-column resume parsing—input normalization frequently dominates runtime cost:
 
-- **Pre-load weights at worker boot** rather than inside route handlers so every request skips disk deserialization.
-- **Disable gradient tracking** during PyTorch inference with \`torch.inference_mode()\` to reduce memory allocations and speed up execution.
-- **Normalize inputs once** at the service boundary (e.g., resizing images to \`224x224\` or cleaning multi-column PDF text into structured markdown blocks before embedding).
+- **Load weights once at worker startup** so individual HTTP requests avoid disk deserialization.
+- **Disable autograd overhead** with \`torch.inference_mode()\` to cut memory allocations during forward passes.
+- **Normalize tensors and text once** at the service boundary (e.g., resizing ROI crops to \`224x224\` or converting multi-column PDF layouts into structured markdown blocks prior to embedding).
 
 \`\`\`python
 @torch.inference_mode()
@@ -31,23 +31,23 @@ def predict_batch(tensors: torch.Tensor) -> list[float]:
     return probs.cpu().tolist()
 \`\`\`
 
-### 2. Semantic Caching & Deterministic API Contracts
+### 2. Deterministic Validation & Semantic Payload Caching
 
-Not every user prompt or document comparison needs a fresh model forward pass. Hashing normalized payloads (such as repeated job descriptions in an ATS matcher) lets the Next.js gateway return cached vector scores in under 10ms while keeping the Python worker free for novel inputs.
+When users compare documents against recurring job descriptions or rubric targets, computing identical embeddings on every request wastes GPU/CPU cycles. Hashing normalized payloads at the Next.js gateway allows instant cache hits while validating inputs early with Zod:
 
 \`\`\`ts
-// Next.js App Router API Gateway pattern
+// Next.js App Router API Gateway boundary
 const parsed = InferenceSchema.safeParse(await req.json());
 if (!parsed.success) {
   return NextResponse.json({ error: "Invalid payload" }, { status: 400 });
 }
 \`\`\`
 
-### Key Takeaways
+### Engineering Takeaways
 
-- Keep your **Next.js layer thin and stateless** for validation, auth, and streaming.
-- Keep **Python workers warm and containerized** with explicit memory and timeout bounds.
-- Measure **end-to-end p95 latency** (upload + parse + inference), not just model forward-pass time.`,
+- Keep **Next.js routes stateless and schema-validated** for auth, persistence, and caching.
+- Keep **Python workers warm and memory-bounded** inside isolated containers (\`--memory\`, \`--pids-limit\`, timeouts).
+- Benchmark **end-to-end request latency** (upload + parse + inference), not model forward-pass timing in isolation.`,
     published: true,
     tags: ["AI", "Next.js", "PyTorch", "Architecture"],
     readingTime: "7 min read",
@@ -56,17 +56,17 @@ if (!parsed.success) {
   },
   {
     id: "blog-2",
-    title: "Tailwind CSS v4: The Future of Style Engineering",
+    title: "Tailwind CSS v4: CSS-First Design Tokens & Dark UI Systems",
     slug: "tailwind-css-v4-style-engineering",
     summary:
-      "A practical breakdown of Tailwind CSS v4's CSS-first @theme inline architecture, zero-runtime design tokens, Oxide engine speed, and dark-space UI ergonomics.",
-    content: `## The Shift to CSS-First Design Systems
+      "Production notes on migrating dark-space interfaces to Tailwind CSS v4—using @theme inline tokens, the Oxide Rust compiler, and accessible motion restraint.",
+    content: `## Moving Design Systems Directly into Native CSS
 
-Tailwind CSS v4 replaces sprawling JavaScript config files with native CSS custom properties and the \`@theme\` directive. Instead of maintaining parallel token lists in \`tailwind.config.ts\` and \`globals.css\`, CSS variables become the single source of truth for both utility classes and runtime styling.
+Tailwind CSS v4 replaces sprawling JavaScript theme configuration files with native CSS custom properties and the \`@theme\` directive. Rather than synchronizing duplicate color scales between JS config objects and stylesheets, CSS variables act as the single source of truth for both utilities and runtime styles.
 
-### 1. Mapping Design Tokens with @theme inline
+### 1. Tokenizing Surface Hierarchy with @theme inline
 
-In a dark space-inspired interface, consistent surface hierarchy (\`#050509\` primary canvas vs \`#0B0B18\` elevated cards) and controlled accent tokens (\`#8B5CF6\` purple, \`#268BFF\` electric blue, \`#21D4FD\` cyan) keep complex layouts cohesive without per-component hex sprawl.
+In high-contrast dark interfaces, disciplined surface contrast (\`#050509\` base canvas vs \`#0B0B18\` elevated cards) and restrained brand accents (\`#8B5CF6\` purple, \`#268BFF\` electric blue, \`#21D4FD\` cyan) keep dense engineering portfolios scannable without hex drift across components:
 
 \`\`\`css
 @import "tailwindcss";
@@ -80,18 +80,18 @@ In a dark space-inspired interface, consistent surface hierarchy (\`#050509\` pr
 }
 \`\`\`
 
-### 2. Oxide Engine Performance & Automatic Content Detection
+### 2. Oxide Compiler Speed & Zero-Config Discovery
 
-- **Rust-powered Oxide parser**: Incremental CSS rebuilds during \`next dev\` complete in milliseconds, even across large component trees.
-- **Zero manual content globs**: Tailwind v4 automatically discovers template files while respecting \`.gitignore\`, eliminating missed-class bugs.
-- **Modern CSS primitives**: Built-in support for \`@layer\`, native CSS nesting, and \`color-mix()\` reduces PostCSS plugin overhead.
+- **Rust-based Oxide engine**: Incremental style rebuilds during development complete in milliseconds even as component trees grow.
+- **Automatic template scanning**: Tailwind v4 inspects source files automatically while honoring \`.gitignore\`, removing brittle content glob maintenance.
+- **Native CSS primitives**: Built-in \`@layer\` cascade isolation, CSS nesting, and \`color-mix()\` simplify styling pipelines and trim PostCSS overhead.
 
-### 3. Restraint in Dark UI Engineering
+### 3. Ergonomics & Restraint in Dark UI Engineering
 
-Visual polish comes from hierarchy and contrast—not stacking heavy \`backdrop-blur\` on every card:
-- Reserve **backdrop blur** for floating navigation bars and modals where scrolling content passes underneath.
-- Use crisp **1px surface borders** and subtle radial rim glows to separate stacked cards cleanly at 60 FPS.
-- Respect **\`prefers-reduced-motion\`** on every parallax and continuous glow transition so accessibility stays first-class.`,
+Visual clarity comes from typography, alignment, and deliberate contrast—not heavy blur stacks on every element:
+- Reserve **backdrop blur** strictly for sticky navigation bars and modal overlays where scrolling content passes behind.
+- Separate stacked telemetry cards using crisp **1px surface borders** and subtle radial highlights that composite smoothly at 60 FPS.
+- Guard all parallax and ambient glow motion with **\`prefers-reduced-motion\`** checks so accessibility stays non-negotiable.`,
     published: true,
     tags: ["CSS", "Tailwind v4", "Design Systems", "Next.js"],
     readingTime: "6 min read",

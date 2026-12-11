@@ -221,7 +221,7 @@ export default function Projects({ initialProjects = projectsData, githubUrl }: 
 
         {/* Flagship Footer Actions */}
         <div className="p-6 pt-5 space-y-2.5 select-none">
-          <div className="grid grid-cols-2 gap-2">
+          <div className={cn("grid gap-2", hasGithubUrl ? "grid-cols-2" : "grid-cols-1")}>
             {hasLiveUrl ? (
               <Button variant="premium" size="sm" asChild className="text-[10px]">
                 <a
@@ -241,12 +241,12 @@ export default function Projects({ initialProjects = projectsData, githubUrl }: 
                   aria-label={`Read interactive case study for ${project.title}`}
                   className="inline-flex items-center justify-center gap-1.5"
                 >
-                  <FileCode2 size={12} /> Full Article
+                  <FileCode2 size={12} /> Read Full Case Study
                 </Link>
               </Button>
             )}
 
-            {hasGithubUrl ? (
+            {hasGithubUrl && (
               <Button variant="outline" size="sm" asChild className="text-[10px]">
                 <a
                   href={project.githubUrl}
@@ -257,18 +257,6 @@ export default function Projects({ initialProjects = projectsData, githubUrl }: 
                 >
                   <Github size={12} /> Source Code
                 </a>
-              </Button>
-            ) : (
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                disabled
-                aria-label={`Source repository link pending for ${project.title}`}
-                title="Public repository URL pending upload"
-                className="text-[10px] opacity-60 cursor-not-allowed"
-              >
-                <Github size={12} className="mr-1.5" /> Repo Soon
               </Button>
             )}
           </div>

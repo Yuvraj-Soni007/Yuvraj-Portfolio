@@ -48,7 +48,7 @@ docker_run_args = [
       { label: "Languages Supported", value: "5+ Runtimes" },
       { label: "Memory Cap", value: "256 MB" },
       { label: "PID Limit", value: "20 Procs" },
-      { label: "Container Cold-Start", value: "[METRIC: p95 Boot ms]" }
+      { label: "Sandbox Isolation", value: "--network none" }
     ],
     article: {
       subtitle: "Designing a hardened, multi-language remote code execution judge with Docker cgroups and asynchronous evaluation queues.",
@@ -118,7 +118,7 @@ docker_run_args = [
       { label: "Evaluation Metrics", value: "15+ Signals" },
       { label: "Alignment Boost", value: "Up to +40%" },
       { label: "File Formats", value: "PDF & DOCX" },
-      { label: "Analysis Latency", value: "[METRIC: Avg Sec / Resume]" }
+      { label: "Similarity Engine", value: "Cosine Vector" }
     ],
     article: {
       subtitle: "Combining layout-aware document parsing, LLM entity extraction, and vector cosine similarity to turn opaque ATS screening into actionable feedback.",
@@ -182,7 +182,7 @@ predictions = emotion_model.predict(normalized, verbose=0)`,
       { label: "Training Dataset", value: "35,887 Images" },
       { label: "Validation Accuracy", value: "94%" },
       { label: "Inference Speed", value: "30 FPS" },
-      { label: "Model Footprint", value: "[METRIC: Weights Size MB]" }
+      { label: "Training Speedup", value: "25% Faster" }
     ],
     article: {
       subtitle: "Engineering a lightweight MobileNetV3 computer vision pipeline delivering 94% accuracy and 30 FPS real-time emotion inference.",

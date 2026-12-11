@@ -16,11 +16,15 @@ export interface Project {
   liveUrl: string;
   githubUrl?: string;
   tags: string[];
+  domainCategory?: "Full-Stack" | "AI & ML" | "UI/UX & Frontend";
   image?: string;
   features: string[];
   screenshots?: string[];
   featured: boolean;
+  flagship?: boolean;
+  problemStatement?: string;
   architecture?: string;
+  stackDecisions?: string;
   challenges?: string;
   performance?: string;
   futureImprovements?: string;

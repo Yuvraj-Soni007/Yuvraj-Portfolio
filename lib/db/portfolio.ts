@@ -165,18 +165,28 @@ function mapSupabaseProjectRow(row: Record<string, unknown>): Project {
         .filter((url): url is string => Boolean(url))
     : undefined;
 
+  const cleanUrl = (value: unknown, fb?: string) => {
+    const str = typeof value === "string" ? value.trim() : "";
+    if (str && str !== "#") return str;
+    return fb && fb !== "#" ? fb : "";
+  };
+
   return {
     id: slug,
     title: String(row.title ?? fallback?.title ?? ""),
     description: String(row.short_description ?? row.detailed_description ?? fallback?.description ?? ""),
-    liveUrl: String(row.live_demo_url ?? fallback?.liveUrl ?? "#"),
-    githubUrl: String(row.github_url ?? fallback?.githubUrl ?? "#"),
+    liveUrl: cleanUrl(row.live_demo_url, fallback?.liveUrl),
+    githubUrl: cleanUrl(row.github_url, fallback?.githubUrl),
     tags: joinedTags.length > 0 ? joinedTags : fallback?.tags ?? [String(row.category ?? "Project")],
+    domainCategory: fallback?.domainCategory,
     image: (row.thumbnail_url as string | null) ?? fallback?.image,
     features: Array.isArray(row.features) && row.features.length > 0 ? row.features.map(String) : fallback?.features ?? [],
     screenshots: screenshots && screenshots.length > 0 ? screenshots : fallback?.screenshots,
     featured: Boolean(row.featured ?? fallback?.featured ?? false),
+    flagship: fallback?.flagship ?? false,
+    problemStatement: fallback?.problemStatement,
     architecture: (row.architecture as string | null) ?? fallback?.architecture,
+    stackDecisions: fallback?.stackDecisions,
     challenges: (row.challenges as string | null) ?? fallback?.challenges,
     performance: (row.performance as string | null) ?? fallback?.performance,
     futureImprovements: (row.future_improvements as string | null) ?? fallback?.futureImprovements,

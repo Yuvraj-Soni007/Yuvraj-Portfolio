@@ -5,10 +5,12 @@ export const projectsData: Project[] = [
     id: "proj-1",
     title: "CodeForge — Docker-Based Online Code Execution Platform",
     description:
-      "Engineered a sandboxed online judge using isolated Docker containers to compile and execute code across 5+ programming languages. Built a scalable evaluation engine handling automated test-case suites, submission queues, and sub-second execution analytics.",
-    liveUrl: "#",
+      "Sandboxed multi-language code execution judge isolating untrusted submissions in ephemeral Docker containers with sub-second verdict analytics.",
+    liveUrl: "",
+    githubUrl: "",
     image: "/images/projects/codeforge.webp",
     tags: ["Docker", "React", "Node.js", "REST APIs", "Python"],
+    domainCategory: "Full-Stack",
     features: [
       "Sandboxed execution across 5+ programming languages in isolated Docker containers",
       "Scalable evaluation engine with automated test-case suites and submission queues",
@@ -17,8 +19,13 @@ export const projectsData: Project[] = [
       "Submission history, verdict tracking, and leaderboard performance optimization"
     ],
     featured: true,
+    flagship: true,
+    problemStatement:
+      "Executing arbitrary user-submitted code on shared application servers creates severe attack vectors (fork bombs, disk exhaustion, outbound SSRF, and noisy-neighbor CPU starvation) while naive synchronous execution blocks HTTP threads.",
     architecture:
       "React Frontend → Node.js / REST API Gateway → Async Submission Queue → Isolated Docker Container Runtimes → Evaluation & Analytics Store.",
+    stackDecisions:
+      "Chose ephemeral Docker containers with `--network none`, `--cap-drop ALL`, and cgroup memory/PID caps over OS-level subprocesses for kernel isolation, paired with an async Node.js queue to decouple request ingestion from worker execution.",
     challenges:
       "Preventing hostile submissions (infinite loops, fork bombs, disk exhaustion). Solved by dropping 100% Linux capabilities, setting strict PID limits, memory capping (256MB), and read-only container mounts.",
     performance:
@@ -41,7 +48,7 @@ docker_run_args = [
       { label: "Languages Supported", value: "5+ Runtimes" },
       { label: "Memory Cap", value: "256 MB" },
       { label: "PID Limit", value: "20 Procs" },
-      { label: "Capability Drop", value: "100% ALL" }
+      { label: "Container Cold-Start", value: "[METRIC: p95 Boot ms]" }
     ],
     article: {
       subtitle: "Designing a hardened, multi-language remote code execution judge with Docker cgroups and asynchronous evaluation queues.",
@@ -74,10 +81,12 @@ docker_run_args = [
     id: "proj-2",
     title: "ResumeAI — LLM-Powered Resume & Job Matching Engine",
     description:
-      "Developed an AI resume analytics platform using Large Language Models to extract skills and evaluate candidate fit across 15+ metrics. Implemented semantic job-description matching and ATS scoring, boosting resume keyword alignment by up to 40%.",
-    liveUrl: "#",
+      "AI resume analytics engine scoring 15+ ATS signals with semantic vector matching, boosting keyword alignment by up to 40%.",
+    liveUrl: "",
+    githubUrl: "",
     image: "/images/projects/resumeai.webp",
     tags: ["Python", "LLMs", "NLP", "Flask", "React"],
+    domainCategory: "AI & ML",
     features: [
       "LLM-powered resume parsing and extraction evaluating candidate fit across 15+ metrics",
       "Semantic job-description matching and ATS scoring engine",
@@ -86,8 +95,13 @@ docker_run_args = [
       "Interactive React analytics dashboard with real-time scoring breakdown"
     ],
     featured: true,
+    flagship: true,
+    problemStatement:
+      "Applicants frequently fail automated ATS filters despite strong engineering backgrounds because multi-column PDF layouts scramble naive extractors and exact-string matchers miss semantic synonyms.",
     architecture:
       "React Web Client → Flask REST API → Document Parser → LLM Extraction Pipeline → Semantic Vector Similarity & ATS Scoring Engine.",
+    stackDecisions:
+      "Paired Python/Flask ML services with cosine vector embeddings and layout-aware markdown normalization instead of keyword regexes, isolating heavy NLP inference behind clean REST contracts consumed by React.",
     challenges:
       "Handling inconsistent multi-column resume layouts during text extraction. Solved by normalizing document blocks into structured markdown sections prior to LLM evaluation.",
     performance:
@@ -104,7 +118,7 @@ docker_run_args = [
       { label: "Evaluation Metrics", value: "15+ Signals" },
       { label: "Alignment Boost", value: "Up to +40%" },
       { label: "File Formats", value: "PDF & DOCX" },
-      { label: "Matching Mode", value: "Semantic + ATS" }
+      { label: "Analysis Latency", value: "[METRIC: Avg Sec / Resume]" }
     ],
     article: {
       subtitle: "Combining layout-aware document parsing, LLM entity extraction, and vector cosine similarity to turn opaque ATS screening into actionable feedback.",
@@ -133,10 +147,12 @@ docker_run_args = [
     id: "proj-3",
     title: "Facial Expression Recognition — Real-Time Deep Learning Pipeline",
     description:
-      "Trained a MobileNetV3 classification model on 35,887 facial images, achieving 94% validation accuracy across 7 emotion classes. Optimized the inference pipeline to reduce model training time by 25% and deliver real-time detection at 30 FPS.",
-    liveUrl: "#",
+      "MobileNetV3 emotion classifier trained on 35,887 images achieving 94% validation accuracy at 30 FPS real-time OpenCV inference.",
+    liveUrl: "",
+    githubUrl: "",
     image: "/images/projects/facial-expression.webp",
     tags: ["Python", "TensorFlow", "OpenCV", "MobileNetV3", "Deep Learning"],
+    domainCategory: "AI & ML",
     features: [
       "Trained MobileNetV3 on 35,887 facial images across 7 emotion classes",
       "Achieved 94% validation accuracy with regularized fine-tuning",
@@ -144,8 +160,13 @@ docker_run_args = [
       "Real-time facial expression detection at 30 FPS using OpenCV"
     ],
     featured: true,
+    flagship: true,
+    problemStatement:
+      "Standard heavy CNN backbones cannot maintain smooth 30 FPS webcam inference on consumer CPUs without dropping frames or sacrificing emotion classification accuracy across subtle facial expressions.",
     architecture:
       "Live Video Stream → OpenCV Face Detection → Preprocessed Frame Normalization → MobileNetV3 Classifier → Real-Time 30 FPS Emotion Overlay.",
+    stackDecisions:
+      "Selected MobileNetV3 with depthwise separable convolutions and squeeze-and-excitation blocks over ResNet50/VGG16, paired with pre-fetched `tf.data` pipelines and OpenCV ROI cropping to keep inference lightweight.",
     challenges:
       "Balancing high accuracy across 7 emotion classes with low-latency CPU inference. Solved by leveraging MobileNetV3 depthwise separable convolutions and streamlining frame preprocessing.",
     performance:
@@ -160,8 +181,8 @@ predictions = emotion_model.predict(normalized, verbose=0)`,
     metrics: [
       { label: "Training Dataset", value: "35,887 Images" },
       { label: "Validation Accuracy", value: "94%" },
-      { label: "Emotion Classes", value: "7 Classes" },
-      { label: "Inference Speed", value: "30 FPS" }
+      { label: "Inference Speed", value: "30 FPS" },
+      { label: "Model Footprint", value: "[METRIC: Weights Size MB]" }
     ],
     article: {
       subtitle: "Engineering a lightweight MobileNetV3 computer vision pipeline delivering 94% accuracy and 30 FPS real-time emotion inference.",
@@ -186,10 +207,12 @@ predictions = emotion_model.predict(normalized, verbose=0)`,
     id: "proj-4",
     title: "CrackVision — Computer Vision Pipeline",
     description:
-      "Developed an end-to-end structural crack analysis pipeline using advanced computer vision techniques including Gabor Filters, LBP, GLCM, SIFT-HOG, GrabCut, and Watershed segmentation. Implements PCA/LDA feature reduction with SVM classification and stereo-vision depth estimation for automated crack severity assessment.",
-    liveUrl: "#",
+      "Structural defect detection pipeline fusing Gabor, LBP, GLCM, GrabCut, SVM (91.4% accuracy), and stereo-vision depth severity estimation.",
+    liveUrl: "",
+    githubUrl: "",
     image: "/images/projects/crackvision.webp",
     tags: ["Python", "OpenCV", "NumPy", "SVM", "Computer Vision"],
+    domainCategory: "AI & ML",
     features: [
       "Gabor Filters, LBP, GLCM, and SIFT-HOG feature extraction",
       "GrabCut and Watershed segmentation techniques",
@@ -197,9 +220,14 @@ predictions = emotion_model.predict(normalized, verbose=0)`,
       "Stereo-vision depth estimation for severity assessment",
       "End-to-end automated crack analysis pipeline"
     ],
-    featured: true,
+    featured: false,
+    flagship: false,
+    problemStatement:
+      "Manual infrastructure crack inspection is slow and error-prone, while naive edge detectors confuse moisture stains, aggregate texture, and lighting shadows with real fractures.",
     architecture:
       "Image Preprocessing Pipeline → Feature Extraction Cascade (Gabor + LBP + GLCM) → PCA Dimension Reduction → SVM Classifier → Stereo Disparity Depth Engine.",
+    stackDecisions:
+      "Combined multi-descriptor classical texture statistics (Gabor/LBP/GLCM) with PCA/LDA and SVM alongside GrabCut/Watershed segmentation for interpretable geometry extraction without requiring massive labeled defect datasets.",
     challenges:
       "Shadows, moisture, and dust mimicking concrete cracks. Solved by combining edge detectors with color segmentation (GrabCut) and texture analysis to filter false positives.",
     performance:
@@ -242,10 +270,12 @@ predictions = emotion_model.predict(normalized, verbose=0)`,
     id: "proj-5",
     title: "Professional Portfolio & Developer Showcase",
     description:
-      "Designed and deployed a responsive portfolio website showcasing technical projects, certifications, blogs, and software engineering experience. Built with Next.js App Router, Three.js, Framer Motion, and an interactive AI assistant.",
-    liveUrl: "#",
+      "Full-stack Next.js 16 portfolio featuring Supabase PostgreSQL/Auth/Storage, Three.js Earth hero, live GitHub/LeetCode graphs, and Resend + SMTP comms.",
+    liveUrl: "https://yuvraj-portfolio-gamma-three.vercel.app",
+    githubUrl: "https://github.com/Yuvraj-Soni007/Yuvraj-Portfolio",
     image: "/images/projects/portfolio.webp",
     tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion", "Three.js"],
+    domainCategory: "UI/UX & Frontend",
     features: [
       "Next.js App Router with TypeScript and Tailwind CSS v4",
       "Interactive 3D particle sphere and Earth-at-night parallax hero",
@@ -253,8 +283,13 @@ predictions = emotion_model.predict(normalized, verbose=0)`,
       "SEO optimized with Schema.org JSON-LD, dynamic sitemap, and dedicated case-study routes"
     ],
     featured: false,
+    flagship: false,
+    problemStatement:
+      "Static single-page portfolios quickly go stale without live CMS updates, lack transactional contact persistence, and often degrade Core Web Vitals when bundling 3D visuals eagerly.",
     architecture:
-      "Next.js App Router with dynamic client-side code splitting, Framer Motion animations, Three.js canvas, live LeetCode GraphQL proxy, and Zod-validated API routes.",
+      "Next.js App Router ISR + Supabase PostgreSQL/RLS + Dynamic 3D/Section Code Splitting + Live GitHub/LeetCode Proxies + Resend/SMTP Mailer.",
+    stackDecisions:
+      "Used Next.js App Router ISR (`revalidate = 60`) with cookie-free public Supabase reads, dynamic client imports for below-the-fold sections and Three.js, and decoupled DB persistence before transactional email dispatch.",
     challenges:
       "Optimizing 3D rendering elements and below-the-fold sections to prevent main-thread blocking. Solved via Next.js dynamic imports with skeleton fallbacks and reduced-motion guards.",
     performance:
@@ -293,10 +328,12 @@ const Canvas3D = dynamic(() => import("./canvas-3d"), { ssr: false });`,
     id: "proj-6",
     title: "Sudoku Solver — Deep Reinforcement Learning",
     description:
-      "Modeled Sudoku as a Markov Decision Process and trained a Deep Q-Network (DQN) for optimal move selection. Applied reward shaping techniques to improve convergence stability and solution accuracy.",
-    liveUrl: "#",
+      "Formulated 9x9 Sudoku as an MDP and trained a reward-shaped Deep Q-Network reaching an 89.2% solve rate in under 40 steps.",
+    liveUrl: "",
+    githubUrl: "",
     image: "/images/projects/sudoku-rl.webp",
     tags: ["Python", "TensorFlow", "DQN", "Reinforcement Learning"],
+    domainCategory: "AI & ML",
     features: [
       "Markov Decision Process (MDP) modeling for Sudoku",
       "Deep Q-Network (DQN) for optimal move selection",
@@ -304,7 +341,12 @@ const Canvas3D = dynamic(() => import("./canvas-3d"), { ssr: false });`,
       "Real-time solution visualization"
     ],
     featured: false,
+    flagship: false,
+    problemStatement:
+      "Binary win/loss reinforcement learning fails to converge in sparse 9x9 combinatorial puzzle spaces where random exploration virtually never reaches a completed grid.",
     architecture: "Sudoku Game Environment → DQN Agent → Replay Buffer → Target Neural Network update loop.",
+    stackDecisions:
+      "Adopted Deep Q-Learning with an experience replay buffer and periodic target-network updates paired with step-wise constraint reward shaping to supply dense gradient feedback.",
     challenges:
       "Sparse rewards during early training cycles leading to slow agent convergence. Mitigated by applying step-wise reward shaping for correct cell placements.",
     performance: "Agent solves 9x9 puzzles with an 89.2% success rate, taking less than 40 steps on average.",
@@ -341,10 +383,12 @@ const Canvas3D = dynamic(() => import("./canvas-3d"), { ssr: false });`,
     id: "proj-7",
     title: "Tomato Leaf Disease Detection — CNN + Full Stack",
     description:
-      "Built a CNN-based disease classification model for real-time tomato leaf diagnosis. Integrated Flask REST APIs with React frontend for image upload, prediction, and confidence scoring.",
-    liveUrl: "#",
+      "Transfer-learned MobileNetV2 crop classifier paired with Flask REST inference and a React upload workspace achieving 93.8% accuracy.",
+    liveUrl: "",
+    githubUrl: "",
     image: "/images/projects/tomato-leaf.webp",
     tags: ["Python", "TensorFlow", "CNN", "Flask", "React"],
+    domainCategory: "Full-Stack",
     features: [
       "CNN-based disease classification model",
       "Flask REST API for real-time predictions",
@@ -352,7 +396,12 @@ const Canvas3D = dynamic(() => import("./canvas-3d"), { ssr: false });`,
       "Confidence scoring and disease identification"
     ],
     featured: false,
+    flagship: false,
+    problemStatement:
+      "Field agricultural photographs vary sharply in lighting, angle, and background clutter compared to studio lab datasets, causing unaugmented models to misclassify real crops.",
     architecture: "React Frontend WebApp → Flask API Server → Trained TensorFlow/Keras CNN model (MobileNetV2 base).",
+    stackDecisions:
+      "Used transfer learning on MobileNetV2 with aggressive geometric/photometric augmentation served via a lightweight Flask prediction API and React drag-and-drop frontend.",
     challenges:
       "Model overfitting to lighting conditions of training datasets. Addressed by applying extensive image augmentation (flips, rotations, brightness shifts).",
     performance: "CNN achieves a 93.8% validation accuracy across 10 classes of healthy/diseased tomato leaves.",
@@ -388,10 +437,12 @@ const Canvas3D = dynamic(() => import("./canvas-3d"), { ssr: false });`,
     id: "proj-8",
     title: "ShopBot Diva — E-Commerce Web Application",
     description:
-      "Developed a full-stack e-commerce platform with category-based browsing, search, and filtering. Supported 500+ concurrent users and improved application performance by 35%.",
-    liveUrl: "#",
+      "Full-stack MERN storefront optimized with MongoDB compound text indexing and HTTP caching—cutting API latency from 120ms to 45ms for 500+ users.",
+    liveUrl: "",
+    githubUrl: "",
     image: "/images/projects/shopbot-diva.webp",
     tags: ["React", "Node.js", "MongoDB", "Express", "MERN"],
+    domainCategory: "UI/UX & Frontend",
     features: [
       "Full-stack MERN e-commerce platform",
       "Category-based browsing, search, and filtering",
@@ -399,7 +450,12 @@ const Canvas3D = dynamic(() => import("./canvas-3d"), { ssr: false });`,
       "35% application performance improvement"
     ],
     featured: false,
+    flagship: false,
+    problemStatement:
+      "Full-collection regex product filtering stalled under concurrent browsing loads, creating sluggish catalog search and checkout UX.",
     architecture: "React.js Client → Express.js Server → MongoDB Database (Mongoose models for users, products, orders).",
+    stackDecisions:
+      "Implemented MongoDB compound text indexes (`{ title: 'text', category: 1 }`) alongside HTTP cache-control headers and debounced React filter controls rather than unindexed collection scans.",
     challenges:
       "Slow product catalog load times under heavy traffic. Solved by implementing index lookups in MongoDB and adding cache control headers.",
     performance: "Handles up to 500 concurrent active users. Average API response times reduced from 120ms to 45ms.",

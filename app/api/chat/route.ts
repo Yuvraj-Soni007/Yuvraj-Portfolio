@@ -17,7 +17,7 @@ export async function POST(request: Request) {
         "2. UI/UX Designer at Zetheta Algorithms Private Limited (Aug 2026 – Sept 2026, Remote): Designed a real-time risk monitoring dashboard with 15+ interactive wireframes & Figma library, streamlining developer handoff by 30%.\n" +
         "3. Junior Manager – Design Team at Shwetansh Welfare And Educational Trust (Apr 2025 – Oct 2025, Remote): Directed visual branding across 25+ digital creatives and earned an official Appraisal Letter and Letter of Recommendation.";
     } else if (lastMessage.includes("contact") || lastMessage.includes("email") || lastMessage.includes("phone") || lastMessage.includes("leetcode")) {
-      reply = "You can reach Yuvraj Soni via email at soniyuvi0987@gmail.com, phone at +91-70568-08500, LinkedIn (https://www.linkedin.com/in/yuvraj-soni007/), GitHub (https://github.com/Yuvraj-Soni007), LeetCode (https://leetcode.com/u/xDRi7ZBOEQ/), or X (https://x.com/yuvisoni2106).";
+      reply = "You can reach Yuvraj Soni via email at soniyuvi0987@gmail.com, phone at +91-70568-08500, LinkedIn (https://www.linkedin.com/in/yuvraj-soni007/), GitHub (https://github.com/Yuvraj-Soni007), LeetCode (https://leetcode.com/u/xDRi7ZBOEQ/), or X (https://x.com/The_YuvrajSoni).";
     } else if (lastMessage.includes("projects") || lastMessage.includes("portfolio") || lastMessage.includes("codeforge") || lastMessage.includes("resumeai") || lastMessage.includes("facial")) {
       reply = "Yuvraj's flagship projects include:\n" +
         "1. CodeForge: Docker-based online code execution platform supporting 5+ languages with automated test-case suites and sub-second execution analytics.\n" +

@@ -14,7 +14,7 @@ export const SOCIAL_LINKS = {
   github: "https://github.com/Yuvraj-Soni007",
   linkedin: "https://www.linkedin.com/in/yuvraj-soni007/",
   leetcode: "https://leetcode.com/u/xDRi7ZBOEQ/",
-  twitter: "https://x.com/yuvisoni2106",
+  twitter: "https://x.com/The_YuvrajSoni",
   email: "soniyuvi0987@gmail.com",
   phone: "+91-70568-08500",
 } as const;

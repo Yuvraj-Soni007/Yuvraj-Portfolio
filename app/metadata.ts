@@ -7,7 +7,7 @@ export const siteConfig = {
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   ogImage: "/og-image.png",
   links: {
-    twitter: "https://x.com/yuvisoni2106",
+    twitter: "https://x.com/The_YuvrajSoni",
     github: "https://github.com/Yuvraj-Soni007",
     linkedin: "https://www.linkedin.com/in/yuvraj-soni007/",
     leetcode: "https://leetcode.com/u/xDRi7ZBOEQ/",
@@ -79,7 +79,7 @@ export const defaultMetadata: Metadata = {
     title: siteConfig.name,
     description: siteConfig.description,
     images: [siteConfig.ogImage],
-    creator: "@yuvisoni2106",
+    creator: "@The_YuvrajSoni",
   },
   icons: {
     icon: "/favicon.ico",

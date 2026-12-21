@@ -19,7 +19,7 @@ VALUES (
   'https://github.com/Yuvraj-Soni007',
   'https://www.linkedin.com/in/yuvraj-soni007/',
   'https://leetcode.com/u/xDRi7ZBOEQ/',
-  'https://x.com/yuvisoni2106',
+  'https://x.com/The_YuvrajSoni',
   'Open To Work'
 )
 ON CONFLICT (is_primary) DO UPDATE SET

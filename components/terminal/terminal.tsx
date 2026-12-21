@@ -60,7 +60,7 @@ export default function Terminal({ isOpen, onClose }: TerminalProps) {
       case "contact":
         newLogs.push({
           type: "output",
-          text: "Comms matrix:\n  Email: soniyuvi0987@gmail.com\n  Phone: +91-70568-08500\n  GitHub: https://github.com/Yuvraj-Soni007\n  LinkedIn: https://www.linkedin.com/in/yuvraj-soni007/\n  LeetCode: https://leetcode.com/u/xDRi7ZBOEQ/\n  X / Twitter: https://x.com/yuvisoni2106"
+          text: "Comms matrix:\n  Email: soniyuvi0987@gmail.com\n  Phone: +91-70568-08500\n  GitHub: https://github.com/Yuvraj-Soni007\n  LinkedIn: https://www.linkedin.com/in/yuvraj-soni007/\n  LeetCode: https://leetcode.com/u/xDRi7ZBOEQ/\n  X / Twitter: https://x.com/The_YuvrajSoni"
         });
         break;
       case "neofetch":

@@ -1,13 +1,10 @@
 import crypto from "node:crypto";
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { ContactStatus } from "@prisma/client";
-import { prisma } from "@/lib/prisma";
 import { sendContactNotificationEmail } from "@/lib/email";
-import { isDatabaseConfigured, isSupabaseAdminConfigured, isSupabaseConfigured } from "@/lib/env";
+import { isSupabaseAdminConfigured, isSupabaseConfigured } from "@/lib/env";
 import { createSupabaseAdminClient, createSupabaseServerClient } from "@/lib/supabase/server";
-import { checkRateLimit } from "@/lib/rate-limit";
-import { requireAdmin } from "@/lib/admin-auth";
+import { consumePersistentRateLimit } from "@/lib/rate-limit";
 
 const contactSchema = z.object({
   name: z.string().trim().min(2, "Name must be at least 2 characters").max(100),
@@ -18,9 +15,16 @@ const contactSchema = z.object({
 });
 
 function getClientIp(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for");
-  if (forwarded) return forwarded.split(",")[0].trim();
-  return request.headers.get("x-real-ip") || "unknown";
+  const realIp = request.headers.get("x-real-ip")?.trim();
+  if (realIp) return realIp.slice(0, 64);
+
+  const vercelForwarded = request.headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim();
+  if (vercelForwarded) return vercelForwarded.slice(0, 64);
+
+  const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  if (forwarded) return forwarded.slice(0, 64);
+
+  return "unknown";
 }
 
 export async function POST(request: Request) {
@@ -37,7 +41,7 @@ export async function POST(request: Request) {
     }
 
     const clientIp = getClientIp(request);
-    const rate = checkRateLimit(`contact:${clientIp}`, 5, 10 * 60 * 1000);
+    const rate = await consumePersistentRateLimit(`contact:${clientIp}`, 5, 10 * 60 * 1000);
     if (!rate.allowed) {
       return NextResponse.json(
         {
@@ -59,9 +63,8 @@ export async function POST(request: Request) {
 
     let savedContactId: string | undefined;
     let savedToDb = false;
-    let dbBackend: "supabase" | "prisma" | "none" = "none";
 
-    // 1. Store independently in Supabase PostgreSQL (preferred) or Prisma
+    // 1. Store independently in Supabase PostgreSQL before attempting email delivery
     if (isSupabaseAdminConfigured()) {
       try {
         const supabaseAdmin = createSupabaseAdminClient();
@@ -83,7 +86,6 @@ export async function POST(request: Request) {
           if (!error && inserted?.id) {
             savedContactId = inserted.id;
             savedToDb = true;
-            dbBackend = "supabase";
           }
         }
       } catch (supaErr) {
@@ -105,31 +107,10 @@ export async function POST(request: Request) {
           });
           if (!error) {
             savedToDb = true;
-            dbBackend = "supabase";
           }
         }
       } catch (supaAnonErr) {
         console.warn("Supabase anon contact_messages insert failed:", supaAnonErr);
-      }
-    }
-
-    if (!savedToDb && isDatabaseConfigured()) {
-      try {
-        const created = await prisma.contact.create({
-          data: {
-            name: validatedData.name,
-            email: validatedData.email,
-            subject: validatedData.subject,
-            message: validatedData.message,
-            ipHash,
-            userAgent,
-          },
-        });
-        savedContactId = created.id;
-        savedToDb = true;
-        dbBackend = "prisma";
-      } catch (dbError) {
-        console.warn("Prisma contact insert failed:", dbError);
       }
     }
 
@@ -143,29 +124,16 @@ export async function POST(request: Request) {
     });
 
     if (savedToDb && savedContactId) {
-      if (dbBackend === "supabase") {
-        const supabaseAdmin = createSupabaseAdminClient();
-        if (supabaseAdmin) {
-          await supabaseAdmin
-            .from("contact_messages")
-            .update({
-              email_sent: emailResult.success,
-              email_provider: emailResult.provider,
-              email_error: emailResult.error || null,
-            })
-            .eq("id", savedContactId);
-        }
-      } else if (dbBackend === "prisma") {
-        await prisma.contact
+      const supabaseAdmin = createSupabaseAdminClient();
+      if (supabaseAdmin) {
+        await supabaseAdmin
+          .from("contact_messages")
           .update({
-            where: { id: savedContactId },
-            data: {
-              emailSent: emailResult.success,
-              emailProvider: emailResult.provider,
-              emailError: emailResult.error || null,
-            },
+            email_sent: emailResult.success,
+            email_provider: emailResult.provider,
+            email_error: emailResult.error || null,
           })
-          .catch(() => {});
+          .eq("id", savedContactId);
       }
     }
 
@@ -184,7 +152,7 @@ export async function POST(request: Request) {
 
     if (!emailResult.success) {
       console.warn(
-        `Contact message saved to ${dbBackend} inbox, but email notification did not send (${emailResult.provider}):`,
+        `Contact message saved to Supabase inbox, but email notification did not send (${emailResult.provider}):`,
         emailResult.error
       );
     }
@@ -200,7 +168,7 @@ export async function POST(request: Request) {
         delivered: {
           email: emailResult.success,
           database: savedToDb,
-          dbBackend,
+          dbBackend: savedToDb ? "supabase" : "none",
           provider: emailResult.provider,
         },
         contactId: savedContactId ?? null,
@@ -221,54 +189,4 @@ export async function POST(request: Request) {
       { status: 500 }
     );
   }
-}
-
-export async function GET(request: Request) {
-  const auth = await requireAdmin(request);
-  if (!auth.authorized) {
-    return NextResponse.json({ success: false, message: auth.message }, { status: auth.status });
-  }
-
-  const { searchParams } = new URL(request.url);
-  const statusParam = searchParams.get("status")?.toLowerCase();
-  const limit = Math.min(Math.max(parseInt(searchParams.get("limit") || "50", 10), 1), 100);
-
-  if (isSupabaseAdminConfigured()) {
-    const supabaseAdmin = createSupabaseAdminClient();
-    if (supabaseAdmin) {
-      let query = supabaseAdmin
-        .from("contact_messages")
-        .select("*")
-        .order("created_at", { ascending: false })
-        .limit(limit);
-
-      if (statusParam && ["unread", "read", "replied", "archived"].includes(statusParam)) {
-        query = query.eq("status", statusParam);
-      }
-
-      const { data, error } = await query;
-      if (!error) {
-        return NextResponse.json({ success: true, backend: "supabase", data: data ?? [] });
-      }
-    }
-  }
-
-  if (isDatabaseConfigured()) {
-    const validStatuses = new Set<string>(Object.values(ContactStatus));
-    const upper = statusParam?.toUpperCase();
-    const where =
-      upper && validStatuses.has(upper) ? { status: upper as ContactStatus } : undefined;
-
-    const contacts = await prisma.contact.findMany({
-      where,
-      orderBy: { createdAt: "desc" },
-      take: limit,
-    });
-    return NextResponse.json({ success: true, backend: "prisma", data: contacts });
-  }
-
-  return NextResponse.json(
-    { success: false, message: "Database is not configured." },
-    { status: 503 }
-  );
 }

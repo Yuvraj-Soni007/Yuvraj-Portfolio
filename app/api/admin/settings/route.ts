@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getAdminContext, parseJsonBody } from "@/lib/admin-crud";
+import { getAdminContext, parseJsonBody, revalidatePortfolioRoutes } from "@/lib/admin-crud";
 import { siteSettingSchema } from "@/lib/validations/portfolio";
 
 export async function GET(request: Request) {
@@ -12,7 +12,8 @@ export async function GET(request: Request) {
     .order("setting_key", { ascending: true });
 
   if (error) {
-    return NextResponse.json({ success: false, message: error.message }, { status: 500 });
+    console.error("[admin/settings] GET failed:", error.message);
+    return NextResponse.json({ success: false, message: "Failed to load settings." }, { status: 500 });
   }
 
   return NextResponse.json({ success: true, data: data ?? [] });
@@ -35,8 +36,10 @@ export async function PUT(request: Request) {
     .single();
 
   if (error) {
-    return NextResponse.json({ success: false, message: error.message }, { status: 400 });
+    console.error("[admin/settings] PUT failed:", error.message);
+    return NextResponse.json({ success: false, message: "Failed to save setting." }, { status: 400 });
   }
 
+  revalidatePortfolioRoutes();
   return NextResponse.json({ success: true, data });
 }

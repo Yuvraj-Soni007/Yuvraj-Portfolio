@@ -28,43 +28,33 @@ const SectionSkeleton = () => (
 
 const Education = dynamic(() => import("@/components/education/education"), {
   loading: () => <SectionSkeleton />,
-  ssr: false,
 });
 const Skills = dynamic(() => import("@/components/skills/skills"), {
   loading: () => <SectionSkeleton />,
-  ssr: false,
 });
 const Projects = dynamic(() => import("@/components/projects/projects"), {
   loading: () => <SectionSkeleton />,
-  ssr: false,
 });
 const Achievements = dynamic(() => import("@/components/achievements/achievements"), {
   loading: () => <SectionSkeleton />,
-  ssr: false,
 });
 const Experience = dynamic(() => import("@/components/experience/experience"), {
   loading: () => <SectionSkeleton />,
-  ssr: false,
 });
 const Services = dynamic(() => import("@/components/services/services"), {
   loading: () => <SectionSkeleton />,
-  ssr: false,
 });
 const Certificates = dynamic(() => import("@/components/certificates/certificates"), {
   loading: () => <SectionSkeleton />,
-  ssr: false,
 });
 const Testimonials = dynamic(() => import("@/components/testimonials/testimonials"), {
   loading: () => <SectionSkeleton />,
-  ssr: false,
 });
 const Blog = dynamic(() => import("@/components/blog/blog"), {
   loading: () => <SectionSkeleton />,
-  ssr: false,
 });
 const Contact = dynamic(() => import("@/components/contact/contact"), {
   loading: () => <SectionSkeleton />,
-  ssr: false,
 });
 
 interface PortfolioClientProps {

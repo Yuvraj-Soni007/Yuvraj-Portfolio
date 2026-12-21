@@ -1,5 +1,10 @@
 import { NextResponse } from "next/server";
-import { getAdminContext, parseJsonBody } from "@/lib/admin-crud";
+import {
+  getAdminContext,
+  parseJsonBody,
+  revalidatePortfolioRoutes,
+  syncProjectTechnologies,
+} from "@/lib/admin-crud";
 import { projectCreateSchema } from "@/lib/validations/portfolio";
 
 export async function GET(request: Request) {
@@ -12,7 +17,8 @@ export async function GET(request: Request) {
     .order("display_order", { ascending: true });
 
   if (error) {
-    return NextResponse.json({ success: false, message: error.message }, { status: 500 });
+    console.error("[admin/projects] GET failed:", error.message);
+    return NextResponse.json({ success: false, message: "Failed to load projects." }, { status: 500 });
   }
 
   return NextResponse.json({ success: true, data: data ?? [] });
@@ -37,26 +43,17 @@ export async function POST(request: Request) {
     .single();
 
   if (error || !project) {
+    console.error("[admin/projects] POST failed:", error?.message);
     return NextResponse.json(
-      { success: false, message: error?.message || "Failed to create project." },
+      { success: false, message: "Failed to create project." },
       { status: 400 }
     );
   }
 
   if (technologies && technologies.length > 0) {
-    for (const techName of technologies) {
-      const { data: tech } = await supabase
-        .from("technologies")
-        .upsert({ name: techName }, { onConflict: "name" })
-        .select("id")
-        .single();
-      if (tech?.id) {
-        await supabase
-          .from("project_technologies")
-          .upsert({ project_id: project.id, technology_id: tech.id });
-      }
-    }
+    await syncProjectTechnologies(supabase, project.id, technologies);
   }
 
+  revalidatePortfolioRoutes();
   return NextResponse.json({ success: true, data: project }, { status: 201 });
 }

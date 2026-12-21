@@ -1,11 +1,9 @@
 import { NextResponse } from "next/server";
-import { ContactStatus } from "@prisma/client";
 import { requireAdmin } from "@/lib/admin-auth";
 import { parseJsonBody, validateRecordId } from "@/lib/admin-crud";
 import { messageStatusSchema } from "@/lib/validations/portfolio";
 import { createSupabaseAdminClient, createSupabaseServerClient } from "@/lib/supabase/server";
-import { prisma } from "@/lib/prisma";
-import { isDatabaseConfigured, isSupabaseAdminConfigured } from "@/lib/env";
+import { isSupabaseAdminConfigured } from "@/lib/env";
 
 export async function PATCH(
   request: Request,
@@ -17,6 +15,9 @@ export async function PATCH(
   }
 
   const { id } = await context.params;
+  const idErr = validateRecordId(id);
+  if (idErr) return idErr;
+
   const { data: payload, errorResponse } = await parseJsonBody(request, messageStatusSchema);
   if (errorResponse || !payload) return errorResponse!;
 
@@ -26,38 +27,22 @@ export async function PATCH(
     ? await createSupabaseServerClient()
     : null;
 
-  if (supabase) {
-    const idErr = validateRecordId(id);
-    if (idErr) return idErr;
-
-    const { data, error } = await supabase
-      .from("contact_messages")
-      .update({ status: payload.status })
-      .eq("id", id)
-      .select("*")
-      .single();
-
-    if (error) {
-      return NextResponse.json({ success: false, message: error.message }, { status: 400 });
-    }
-    return NextResponse.json({ success: true, data });
+  if (!supabase) {
+    return NextResponse.json({ success: false, message: "Database not configured." }, { status: 503 });
   }
 
-  if (isDatabaseConfigured()) {
-    const mapToPrisma: Record<string, ContactStatus> = {
-      unread: ContactStatus.NEW,
-      read: ContactStatus.READ,
-      replied: ContactStatus.REPLIED,
-      archived: ContactStatus.ARCHIVED,
-    };
-    const updated = await prisma.contact.update({
-      where: { id },
-      data: { status: mapToPrisma[payload.status] },
-    });
-    return NextResponse.json({ success: true, data: updated });
-  }
+  const { data, error } = await supabase
+    .from("contact_messages")
+    .update({ status: payload.status })
+    .eq("id", id)
+    .select("*")
+    .single();
 
-  return NextResponse.json({ success: false, message: "Database not configured." }, { status: 503 });
+  if (error) {
+    console.error("[admin/messages/[id]] PATCH failed:", error.message);
+    return NextResponse.json({ success: false, message: "Failed to update message." }, { status: 400 });
+  }
+  return NextResponse.json({ success: true, data });
 }
 
 export async function DELETE(
@@ -70,6 +55,8 @@ export async function DELETE(
   }
 
   const { id } = await context.params;
+  const idErr = validateRecordId(id);
+  if (idErr) return idErr;
 
   const supabase = isSupabaseAdminConfigured()
     ? createSupabaseAdminClient()
@@ -77,21 +64,14 @@ export async function DELETE(
     ? await createSupabaseServerClient()
     : null;
 
-  if (supabase) {
-    const idErr = validateRecordId(id);
-    if (idErr) return idErr;
-
-    const { error } = await supabase.from("contact_messages").delete().eq("id", id);
-    if (error) {
-      return NextResponse.json({ success: false, message: error.message }, { status: 400 });
-    }
-    return NextResponse.json({ success: true });
+  if (!supabase) {
+    return NextResponse.json({ success: false, message: "Database not configured." }, { status: 503 });
   }
 
-  if (isDatabaseConfigured()) {
-    await prisma.contact.delete({ where: { id } });
-    return NextResponse.json({ success: true });
+  const { error } = await supabase.from("contact_messages").delete().eq("id", id);
+  if (error) {
+    console.error("[admin/messages/[id]] DELETE failed:", error.message);
+    return NextResponse.json({ success: false, message: "Failed to delete message." }, { status: 400 });
   }
-
-  return NextResponse.json({ success: false, message: "Database not configured." }, { status: 503 });
+  return NextResponse.json({ success: true });
 }

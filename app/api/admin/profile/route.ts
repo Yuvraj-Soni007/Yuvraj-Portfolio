@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getAdminContext, parseJsonBody } from "@/lib/admin-crud";
+import { getAdminContext, parseJsonBody, revalidatePortfolioRoutes } from "@/lib/admin-crud";
 import { profileUpdateSchema } from "@/lib/validations/portfolio";
 
 export async function GET(request: Request) {
@@ -13,7 +13,8 @@ export async function GET(request: Request) {
     .maybeSingle();
 
   if (error) {
-    return NextResponse.json({ success: false, message: error.message }, { status: 500 });
+    console.error("[admin/profile] GET failed:", error.message);
+    return NextResponse.json({ success: false, message: "Failed to load profile." }, { status: 500 });
   }
 
   return NextResponse.json({ success: true, data });
@@ -36,8 +37,10 @@ export async function PATCH(request: Request) {
     .single();
 
   if (error) {
-    return NextResponse.json({ success: false, message: error.message }, { status: 400 });
+    console.error("[admin/profile] PATCH failed:", error.message);
+    return NextResponse.json({ success: false, message: "Failed to update profile." }, { status: 400 });
   }
 
+  revalidatePortfolioRoutes();
   return NextResponse.json({ success: true, data });
 }

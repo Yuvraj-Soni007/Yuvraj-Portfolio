@@ -39,18 +39,25 @@ export const projectCreateSchema = z.object({
   short_description: z.string().trim().min(10).max(500),
   detailed_description: z.string().trim().min(10).max(5000),
   category: z.string().trim().min(2).max(60).default("Full Stack"),
+  domain_category: z
+    .enum(["Full-Stack", "AI & ML", "UI/UX & Frontend"])
+    .optional()
+    .nullable(),
   thumbnail_url: optionalUrlSchema,
   github_url: optionalUrlSchema,
   live_demo_url: optionalUrlSchema,
   features: z.array(z.string().trim().min(1)).default([]),
   technologies: z.array(z.string().trim().min(1)).default([]),
+  problem_statement: z.string().trim().max(2000).optional().nullable(),
   architecture: z.string().trim().max(2000).optional().nullable(),
+  stack_decisions: z.string().trim().max(2000).optional().nullable(),
   challenges: z.string().trim().max(2000).optional().nullable(),
   performance: z.string().trim().max(2000).optional().nullable(),
   future_improvements: z.string().trim().max(2000).optional().nullable(),
   code_snippet: z.string().max(4000).optional().nullable(),
   timeline: z.string().trim().max(80).optional().nullable(),
   featured: z.boolean().default(false),
+  flagship: z.boolean().default(false),
   published: z.boolean().default(true),
   display_order: z.number().int().min(0).default(0),
 });
@@ -158,9 +165,9 @@ export const ALLOWED_STORAGE_BUCKETS = [
 ] as const;
 
 export const ALLOWED_UPLOAD_MIME_TYPES: Record<string, readonly string[]> = {
-  "project-images": ["image/jpeg", "image/png", "image/webp", "image/svg+xml"],
+  "project-images": ["image/jpeg", "image/png", "image/webp"],
   certificates: ["image/jpeg", "image/png", "image/webp", "application/pdf"],
-  "profile-assets": ["image/jpeg", "image/png", "image/webp", "image/svg+xml"],
+  "profile-assets": ["image/jpeg", "image/png", "image/webp"],
   resume: ["application/pdf"],
 };
 

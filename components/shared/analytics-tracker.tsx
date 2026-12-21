@@ -7,7 +7,7 @@ export default function AnalyticsTracker() {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (!pathname) return;
+    if (!pathname || pathname.startsWith("/admin")) return;
     const controller = new AbortController();
     fetch("/api/analytics", {
       method: "POST",

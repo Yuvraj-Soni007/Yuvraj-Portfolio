@@ -1,5 +1,11 @@
 import { NextResponse } from "next/server";
-import { getAdminContext, parseJsonBody, validateRecordId } from "@/lib/admin-crud";
+import {
+  getAdminContext,
+  parseJsonBody,
+  revalidatePortfolioRoutes,
+  syncProjectTechnologies,
+  validateRecordId,
+} from "@/lib/admin-crud";
 import { projectUpdateSchema } from "@/lib/validations/portfolio";
 
 export async function PATCH(
@@ -28,28 +34,18 @@ export async function PATCH(
     .single();
 
   if (error || !updated) {
+    console.error("[admin/projects/[id]] PATCH failed:", error?.message);
     return NextResponse.json(
-      { success: false, message: error?.message || "Project update failed." },
+      { success: false, message: "Project update failed." },
       { status: 400 }
     );
   }
 
   if (technologies) {
-    await supabase.from("project_technologies").delete().eq("project_id", id);
-    for (const techName of technologies) {
-      const { data: tech } = await supabase
-        .from("technologies")
-        .upsert({ name: techName }, { onConflict: "name" })
-        .select("id")
-        .single();
-      if (tech?.id) {
-        await supabase
-          .from("project_technologies")
-          .upsert({ project_id: id, technology_id: tech.id });
-      }
-    }
+    await syncProjectTechnologies(supabase, id, technologies);
   }
 
+  revalidatePortfolioRoutes();
   return NextResponse.json({ success: true, data: updated });
 }
 
@@ -67,8 +63,10 @@ export async function DELETE(
   const { error } = await supabase.from("projects").delete().eq("id", id);
 
   if (error) {
-    return NextResponse.json({ success: false, message: error.message }, { status: 400 });
+    console.error("[admin/projects/[id]] DELETE failed:", error.message);
+    return NextResponse.json({ success: false, message: "Project delete failed." }, { status: 400 });
   }
 
+  revalidatePortfolioRoutes();
   return NextResponse.json({ success: true });
 }

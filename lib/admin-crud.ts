@@ -1,7 +1,76 @@
+import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 import { z, ZodSchema } from "zod";
 import { requireAdmin } from "@/lib/admin-auth";
 import { createSupabaseAdminClient, createSupabaseServerClient } from "@/lib/supabase/server";
+
+export function revalidatePortfolioRoutes() {
+  try {
+    revalidatePath("/", "layout");
+    revalidatePath("/blog");
+    revalidatePath("/sitemap.xml");
+    revalidatePath("/projects/[id]", "page");
+    revalidatePath("/blog/[slug]", "page");
+  } catch (err) {
+    console.warn("Revalidation skipped:", err);
+  }
+}
+
+type AdminSupabaseClient = NonNullable<
+  Awaited<ReturnType<typeof createSupabaseAdminClient>> | Awaited<ReturnType<typeof createSupabaseServerClient>>
+>;
+
+/**
+ * Synchronizes a project's technologies in a single transactional RPC when deployed,
+ * falling back to batched set-based upserts (no N+1 per-tag loop).
+ */
+export async function syncProjectTechnologies(
+  supabase: AdminSupabaseClient,
+  projectId: string,
+  rawTechnologies: string[]
+): Promise<void> {
+  const uniqueNames = Array.from(
+    new Set(rawTechnologies.map((t) => t.trim()).filter(Boolean))
+  );
+
+  const { error: rpcErr } = await supabase.rpc("sync_project_technologies", {
+    p_project_id: projectId,
+    p_tech_names: uniqueNames,
+  });
+
+  if (!rpcErr) return;
+
+  // Fallback for environments where migration 0007 is not applied yet: batched upsert
+  if (uniqueNames.length > 0) {
+    await supabase
+      .from("technologies")
+      .upsert(
+        uniqueNames.map((name) => ({ name })),
+        { onConflict: "name" }
+      );
+  }
+
+  await supabase.from("project_technologies").delete().eq("project_id", projectId);
+
+  if (uniqueNames.length > 0) {
+    const { data: matchedTechs } = await supabase
+      .from("technologies")
+      .select("id, name")
+      .in("name", uniqueNames);
+
+    if (matchedTechs && matchedTechs.length > 0) {
+      await supabase
+        .from("project_technologies")
+        .upsert(
+          matchedTechs.map((tech) => ({
+            project_id: projectId,
+            technology_id: tech.id,
+          })),
+          { onConflict: "project_id,technology_id" }
+        );
+    }
+  }
+}
 
 const uuidSchema = z.string().uuid("Invalid record ID.");
 
@@ -97,7 +166,8 @@ export function createCollectionHandlers<T extends Record<string, unknown>>(
         .order(orderByColumn, { ascending: true });
 
       if (error) {
-        return NextResponse.json({ success: false, message: error.message }, { status: 500 });
+        console.error(`[admin/${table}] GET failed:`, error.message);
+        return NextResponse.json({ success: false, message: "Database query failed." }, { status: 500 });
       }
       return NextResponse.json({ success: true, data: data ?? [] });
     },
@@ -114,8 +184,10 @@ export function createCollectionHandlers<T extends Record<string, unknown>>(
       const insertValues: Record<string, unknown> = { ...payload };
       const { data, error } = await supabase.from(table).insert(insertValues).select("*").single();
       if (error) {
-        return NextResponse.json({ success: false, message: error.message }, { status: 400 });
+        console.error(`[admin/${table}] POST failed:`, error.message);
+        return NextResponse.json({ success: false, message: "Failed to create record." }, { status: 400 });
       }
+      revalidatePortfolioRoutes();
       return NextResponse.json({ success: true, data }, { status: 201 });
     },
   };
@@ -149,8 +221,10 @@ export function createItemHandlers<T extends Record<string, unknown>>(
         .single();
 
       if (error) {
-        return NextResponse.json({ success: false, message: error.message }, { status: 400 });
+        console.error(`[admin/${table}] PATCH failed:`, error.message);
+        return NextResponse.json({ success: false, message: "Failed to update record." }, { status: 400 });
       }
+      revalidatePortfolioRoutes();
       return NextResponse.json({ success: true, data });
     },
     DELETE: async (request: Request, context: { params: Promise<{ id: string }> }) => {
@@ -164,8 +238,10 @@ export function createItemHandlers<T extends Record<string, unknown>>(
       const { error } = await supabase.from(table).delete().eq("id", id);
 
       if (error) {
-        return NextResponse.json({ success: false, message: error.message }, { status: 400 });
+        console.error(`[admin/${table}] DELETE failed:`, error.message);
+        return NextResponse.json({ success: false, message: "Failed to delete record." }, { status: 400 });
       }
+      revalidatePortfolioRoutes();
       return NextResponse.json({ success: true });
     },
   };

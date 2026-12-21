@@ -178,15 +178,22 @@ function mapSupabaseProjectRow(row: Record<string, unknown>): Project {
     liveUrl: cleanUrl(row.live_demo_url, fallback?.liveUrl),
     githubUrl: cleanUrl(row.github_url, fallback?.githubUrl),
     tags: joinedTags.length > 0 ? joinedTags : fallback?.tags ?? [String(row.category ?? "Project")],
-    domainCategory: fallback?.domainCategory,
+    domainCategory:
+      (row.domain_category as Project["domainCategory"] | null) ?? fallback?.domainCategory,
     image: (row.thumbnail_url as string | null) ?? fallback?.image,
-    features: Array.isArray(row.features) && row.features.length > 0 ? row.features.map(String) : fallback?.features ?? [],
+    features:
+      Array.isArray(row.features) && row.features.length > 0
+        ? row.features.map(String)
+        : fallback?.features ?? [],
     screenshots: screenshots && screenshots.length > 0 ? screenshots : fallback?.screenshots,
     featured: Boolean(row.featured ?? fallback?.featured ?? false),
-    flagship: fallback?.flagship ?? false,
-    problemStatement: fallback?.problemStatement,
+    flagship:
+      typeof row.flagship === "boolean" ? row.flagship : fallback?.flagship ?? false,
+    problemStatement:
+      (row.problem_statement as string | null) ?? fallback?.problemStatement,
     architecture: (row.architecture as string | null) ?? fallback?.architecture,
-    stackDecisions: fallback?.stackDecisions,
+    stackDecisions:
+      (row.stack_decisions as string | null) ?? fallback?.stackDecisions,
     challenges: (row.challenges as string | null) ?? fallback?.challenges,
     performance: (row.performance as string | null) ?? fallback?.performance,
     futureImprovements: (row.future_improvements as string | null) ?? fallback?.futureImprovements,
